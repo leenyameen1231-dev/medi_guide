@@ -89,6 +89,46 @@ CREATE TABLE IF NOT EXISTS reviews (
 CREATE INDEX IF NOT EXISTS reviews_staff ON reviews(staff_id, created_at);
 CREATE INDEX IF NOT EXISTS bookings_staff ON bookings(staff_id, starts_at);
 CREATE INDEX IF NOT EXISTS bookings_customer ON bookings(customer_id);
+CREATE TABLE IF NOT EXISTS notifications (
+  id TEXT PRIMARY KEY,
+  profile_id TEXT NOT NULL REFERENCES profiles(id),
+  kind TEXT NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  data_json TEXT,
+  created_at INTEGER NOT NULL,
+  read_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS notifications_profile ON notifications(profile_id, created_at);
+CREATE TABLE IF NOT EXISTS waitlist (
+  id TEXT PRIMARY KEY,
+  customer_id TEXT NOT NULL REFERENCES profiles(id),
+  staff_id TEXT NOT NULL REFERENCES staff(id),
+  service_id TEXT NOT NULL REFERENCES services(id),
+  date TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  notified_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS waitlist_staff_date ON waitlist(staff_id, date);
+CREATE TABLE IF NOT EXISTS visit_notes (
+  booking_id TEXT PRIMARY KEY REFERENCES bookings(id),
+  staff_id TEXT NOT NULL REFERENCES staff(id),
+  customer_id TEXT NOT NULL REFERENCES profiles(id),
+  diagnosis TEXT,
+  prescription TEXT,
+  advice TEXT,
+  follow_up_days INTEGER,
+  updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS dependents (
+  id TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL REFERENCES profiles(id),
+  full_name TEXT NOT NULL,
+  relation TEXT NOT NULL,
+  birth_year INTEGER,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS dependents_owner ON dependents(owner_id);
 `;
 
 export async function openDb(url: string, authToken?: string): Promise<Db> {
@@ -99,9 +139,33 @@ export async function openDb(url: string, authToken?: string): Promise<Db> {
   }
   const db = createClient({ url: u, authToken });
   await db.executeMultiple(SCHEMA);
+  await migrate(db);
   const r = await db.execute("SELECT COUNT(*) AS n FROM profiles");
   if (Number(r.rows[0].n) === 0) await seed(db);
+  await seedDoctorProfiles(db);
   return db;
+}
+
+/** إضافة الأعمدة الجديدة لقواعد بيانات قائمة دون فقد أي بيانات. */
+async function migrate(db: Db) {
+  const add = async (table: string, cols: Record<string, string>) => {
+    const info = await db.execute(`PRAGMA table_info(${table})`);
+    const have = new Set(info.rows.map((r) => String(r.name)));
+    for (const [c, type] of Object.entries(cols)) {
+      if (!have.has(c)) await db.execute(`ALTER TABLE ${table} ADD COLUMN ${c} ${type}`);
+    }
+  };
+  await add("staff", { bio: "TEXT", experience_years: "INTEGER", languages: "TEXT", education: "TEXT" });
+  await add("bookings", { dependent_id: "TEXT", patient_name: "TEXT" });
+}
+
+/** نبذة افتراضية لأطباء التجربة — تُكتب فقط إن كانت فارغة، ويعدّلها المدير. */
+async function seedDoctorProfiles(db: Db) {
+  const stmts: InStatement[] = Object.entries(DOCTOR_PROFILES).map(([id, p]) => ({
+    sql: "UPDATE staff SET bio = ?, experience_years = ?, languages = ?, education = ? WHERE id = ? AND bio IS NULL",
+    args: [p.bio, p.years, p.languages, p.education, id],
+  }));
+  await db.batch(stmts, "write");
 }
 
 let tail: Promise<unknown> = Promise.resolve();
@@ -144,6 +208,21 @@ const DOCTORS: Array<[string, string, string, string, string, Clinic]> = [
   ["st-h", "د. نور الدين ياسين", "0911000008", "العظمية والمفاصل", "orthopedics", { name: "عيادة د. نور الدين ياسين", address: "دمشق — كفرسوسة", lat: 33.495, lng: 36.273 }],
   ["st-i", "د. لينا حداد", "0911000009", "طب عام وطب الأسرة", "general", { name: "عيادة الأسرة", address: "ريف دمشق — جرمانا، الساحة الرئيسية", lat: 33.487, lng: 36.346 }],
 ];
+
+type DoctorProfile = { bio: string; years: number; languages: string; education: string };
+
+/** بيانات تجريبية لأطباء seed (أسماء وهمية) — تُستبدل ببيانات الأطباء الحقيقيين من لوحة المدير. */
+const DOCTOR_PROFILES: Record<string, DoctorProfile> = {
+  "st-a": { bio: "يهتم بالتشخيص الشامل للأمراض الباطنية المزمنة كالضغط والسكري، ومتابعة الحالات العامة للبالغين.", years: 15, languages: "العربية، الإنكليزية", education: "دكتوراه في الطب — جامعة دمشق\nاختصاص الأمراض الباطنة" },
+  "st-b": { bio: "تقدّم رعاية شاملة للأسنان: الفحص الدوري والتنظيف وحشوات التجميل، مع اهتمام خاص بالمرضى القلقين.", years: 10, languages: "العربية، الإنكليزية، الفرنسية", education: "إجازة في طب الأسنان — جامعة دمشق\nماجستير في مداواة الأسنان" },
+  "st-c": { bio: "يتابع نمو الأطفال منذ الولادة حتى المراهقة، واللقاحات، والتهابات الطفولة الشائعة.", years: 12, languages: "العربية، الإنكليزية", education: "دكتوراه في الطب\nاختصاص طب الأطفال وحديثي الولادة" },
+  "st-d": { bio: "تشخيص وعلاج الأمراض الجلدية وحب الشباب والإكزيما، والعناية بصحة البشرة والشعر.", years: 9, languages: "العربية، الإنكليزية", education: "دكتوراه في الطب\nاختصاص الأمراض الجلدية والتناسلية" },
+  "st-e": { bio: "متابعة أمراض القلب وارتفاع الضغط واضطرابات النظم، مع تخطيط القلب في العيادة.", years: 18, languages: "العربية، الإنكليزية، الألمانية", education: "دكتوراه في الطب\nاختصاص أمراض القلب والأوعية" },
+  "st-f": { bio: "علاج التهابات الأذن والجيوب واللوزتين واضطرابات السمع والصوت.", years: 11, languages: "العربية، الإنكليزية", education: "دكتوراه في الطب\nاختصاص أذن وأنف وحنجرة" },
+  "st-g": { bio: "فحص النظر وتصحيحه، ومتابعة الماء الأزرق والأبيض والتهابات العين.", years: 14, languages: "العربية، الإنكليزية", education: "دكتوراه في الطب\nاختصاص أمراض العين وجراحتها" },
+  "st-h": { bio: "علاج آلام المفاصل والظهر والإصابات الرياضية، والتأهيل بعد الكسور.", years: 16, languages: "العربية، الإنكليزية، الروسية", education: "دكتوراه في الطب\nاختصاص الجراحة العظمية" },
+  "st-i": { bio: "طب الأسرة: رعاية أولية لكل أفراد العائلة، والمتابعة الوقائية والفحوص الدورية.", years: 7, languages: "العربية، الإنكليزية", education: "دكتوراه في الطب\nاختصاص طب الأسرة" },
+};
 
 const SERVICES: Array<[string, string, string, number, boolean]> = [
   ["sv-general", "كشفية عامة", "فحص سريري شامل وتشخيص ووصفة", 5000000, true],

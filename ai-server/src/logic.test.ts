@@ -156,3 +156,68 @@ test("التقييم: بعد اكتمال الزيارة فقط، مرة واح�
   assert.equal(ahmad.rating_avg, 4);
   assert.equal((await app.myBookings(sara))[0].my_rating, 4);
 });
+
+test("قائمة الانتظار: إلغاء موعد يُشعر المنتظرين لنفس الطبيب واليوم", async () => {
+  const { app, login, setNow } = await setup();
+  const sara = await login("0944111222", "123456");
+  const moh = await login("0933555777", "123456");
+  const b = await app.createBooking(sara, "sv-general", "st-a", at("09:00"));
+  const w = await app.joinWaitlist(moh, "st-a", "sv-general", D);
+  assert.equal(w.notified, false);
+  assert.equal((await app.joinWaitlist(moh, "st-a", "sv-general", D)).id, w.id); // لا تكرار
+  setNow(Date.parse(at("06:00")));
+  await app.cancelBooking(sara, b.id);
+  const notes = await app.listNotifications(moh);
+  assert.equal(notes.length, 1);
+  assert.equal(notes[0].kind, "waitlist");
+  assert.equal((notes[0].data as { starts_at: string }).starts_at, at("09:00"));
+  assert.equal((await app.myWaitlist(moh))[0].notified, true);
+  await app.markNotificationsRead(moh);
+  assert.equal((await app.listNotifications(moh))[0].read, true);
+});
+
+test("السجل الطبي: الطبيب المخصص يكتب بعد بدء الموعد والمراجع يقرأ، والمدير لا يرى", async () => {
+  const { app, login, setNow } = await setup();
+  const sara = await login("0944111222", "123456");
+  const ahmad = await login("0911000001", "doctor123");
+  const layla = await login("0911000002", "doctor123");
+  const admin = await login("0911000000", "admin123");
+  const b = await app.createBooking(sara, "sv-general", "st-a", at("09:00"));
+  await rejects(() => app.saveVisitNote(ahmad, b.id, { diagnosis: "x" }), code("invalidState"));
+  setNow(Date.parse(at("09:10")));
+  await rejects(() => app.saveVisitNote(layla, b.id, { diagnosis: "x" }), code("forbidden"));
+  await rejects(() => app.saveVisitNote(ahmad, b.id, {}), code("validation"));
+  const n = await app.saveVisitNote(ahmad, b.id, { diagnosis: "التهاب بلعوم", prescription: "سوائل وراحة", followUpDays: 7 });
+  assert.equal(n!.follow_up_days, 7);
+  assert.equal((await app.getVisitNote(sara, b.id))!.diagnosis, "التهاب بلعوم");
+  await rejects(() => app.getVisitNote(admin, b.id), code("forbidden"));
+  assert.equal((await app.myBookings(sara))[0].has_note, true);
+  assert.equal((await app.listNotifications(sara))[0].kind, "visit_note");
+});
+
+test("العائلة: الحجز لفرد من العائلة يحمل اسمه، ولا يمكن استخدام فرد لحساب آخر", async () => {
+  const { app, login } = await setup();
+  const sara = await login("0944111222", "123456");
+  const moh = await login("0933555777", "123456");
+  const kid = (await app.addFamilyMember(sara, { fullName: "علي الخطيب", relation: "ابن", birthYear: 2019 })) as { id: string };
+  assert.equal((await app.listFamily(sara)).length, 1);
+  const b = await app.createBooking(sara, "sv-peds", "st-c", at("10:00", "2026-12-02"), kid.id);
+  assert.equal(b.patient_name, "علي الخطيب");
+  const doctor = await login("0911000003", "doctor123");
+  assert.equal((await app.staffBookings(doctor))[0].patient_name, "علي الخطيب");
+  await rejects(() => app.createBooking(moh, "sv-peds", "st-c", at("10:30", "2026-12-02"), kid.id), code("forbidden"));
+});
+
+test("ملف الطبيب: نبذة وخبرة ودوام، والمدير والطبيب يعدّلان", async () => {
+  const { app, login } = await setup();
+  const p = await app.doctorProfile("st-a");
+  assert.ok(p.bio && p.experience_years! > 0);
+  assert.ok(p.hours.length > 0);
+  const admin = await login("0911000000", "admin123");
+  const up = await app.adminUpdateDoctorProfile(admin, "st-a", { bio: "نبذة جديدة", experienceYears: 20, languages: "العربية", education: "دمشق" });
+  assert.equal(up.experience_years, 20);
+  const ahmad = await login("0911000001", "doctor123");
+  assert.equal((await app.updateMyDoctorProfile(ahmad, { bio: "عني", experienceYears: 21 })).bio, "عني");
+  const sara = await login("0944111222", "123456");
+  await rejects(() => app.updateMyDoctorProfile(sara, { bio: "x" }), code("forbidden"));
+});

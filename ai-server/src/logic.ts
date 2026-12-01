@@ -41,6 +41,7 @@ type BookingRow = {
   status: "confirmed" | "cancelled" | "completed"; price_at_booking: number; currency_at_booking: string; created_at: number;
   cancelled_by: string | null; cancelled_at: number | null; cancellation_reason: string | null;
   completed_by: string | null; completed_at: number | null;
+  dependent_id?: string | null; patient_name?: string | null;
 };
 type ReviewRow = { id: string; booking_id: string; customer_id: string; staff_id: string; rating: number; comment: string | null; created_at: number };
 
@@ -344,6 +345,8 @@ export class Mawidi {
       customer_phone: viewer === "admin" ? (customer?.phone ?? null) : null,
       cancelled_by_name: canceller?.full_name ?? null,
       my_rating: review?.rating ?? null,
+      patient_name: b.patient_name ?? null,
+      has_note: viewer === "admin" ? false : !!(await this.one("SELECT 1 AS x FROM visit_notes WHERE booking_id = ?", b.id)),
     };
   }
 
@@ -352,7 +355,7 @@ export class Mawidi {
   }
 
   /** الطلب يحمل الخدمة والطبيب والبداية فقط؛ الباقي يُشتق هنا (FR-13). */
-  async createBooking(s: Session | null, serviceId: string, staffId: string, startsAtIso: string) {
+  async createBooking(s: Session | null, serviceId: string, staffId: string, startsAtIso: string, dependentId?: string | null) {
     const me = this.require(s);
     if (me.profile.role !== "customer") throw new ApiError("forbidden", "الحجز متاح للمراجعين لأنفسهم فقط.");
     const start = Date.parse(startsAtIso);
@@ -376,11 +379,17 @@ export class Mawidi {
       }
       const busy = await m.all<BookingRow>("SELECT * FROM bookings WHERE staff_id = ? AND status != 'cancelled'", staffId);
       if (busy.some((b) => overlaps(b.starts_at, b.ends_at, start, end))) throw new ApiError("slotTaken");
+      let patientName: string | null = null;
+      if (dependentId) {
+        const dep = await m.one<{ full_name: string; owner_id: string }>("SELECT full_name, owner_id FROM dependents WHERE id = ?", dependentId);
+        if (!dep || dep.owner_id !== me.profile.id) throw new ApiError("forbidden", "فرد العائلة غير موجود.");
+        patientName = dep.full_name;
+      }
       const bid = id("bk");
       await m.run(
-        `INSERT INTO bookings (id, customer_id, staff_id, service_id, starts_at, ends_at, status, price_at_booking, currency_at_booking, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, 'confirmed', ?, ?, ?)`,
-        bid, me.profile.id, staffId, serviceId, start, end, sv.price_minor, sv.currency_code, now,
+        `INSERT INTO bookings (id, customer_id, staff_id, service_id, starts_at, ends_at, status, price_at_booking, currency_at_booking, created_at, dependent_id, patient_name)
+         VALUES (?, ?, ?, ?, ?, ?, 'confirmed', ?, ?, ?, ?, ?)`,
+        bid, me.profile.id, staffId, serviceId, start, end, sv.price_minor, sv.currency_code, now, dependentId || null, patientName,
       );
       return m.bookingJson((await m.bookingRow(bid))!);
     });
@@ -441,6 +450,10 @@ export class Mawidi {
         "UPDATE bookings SET status = 'cancelled', cancelled_by = ?, cancelled_at = ?, cancellation_reason = ? WHERE id = ? AND status = 'confirmed'",
         me.profile.id, now, reason, b.id,
       );
+      if (b.starts_at > now) await m.notifyWaitlist(b);
+      if (me.profile.role === "admin") {
+        await m.notify(b.customer_id, "cancelled", "أُلغي موعدك", `ألغت إدارة المركز موعدك. السبب: ${reason}`, { booking_id: b.id });
+      }
       return m.bookingJson((await m.bookingRow(b.id))!);
     });
   }
@@ -498,6 +511,250 @@ export class Mawidi {
       id: r.id, booking_id: r.booking_id, staff_id: r.staff_id, customer_name: first,
       rating: r.rating, comment: r.comment, created_at: iso(r.created_at),
     };
+  }
+
+
+  // ─────────────── الإشعارات ───────────────
+
+  private async notify(profileId: string, kind: string, title: string, body: string, data?: Record<string, unknown>) {
+    await this.run(
+      "INSERT INTO notifications (id, profile_id, kind, title, body, data_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      id("nt"), profileId, kind, title, body, data ? JSON.stringify(data) : null, this.now(),
+    );
+  }
+
+  async listNotifications(s: Session | null) {
+    const me = this.require(s);
+    const rows = await this.all<{ id: string; kind: string; title: string; body: string; data_json: string | null; created_at: number; read_at: number | null }>(
+      "SELECT * FROM notifications WHERE profile_id = ? ORDER BY created_at DESC LIMIT 50",
+      me.profile.id,
+    );
+    return rows.map((n) => ({
+      id: n.id, kind: n.kind, title: n.title, body: n.body,
+      data: n.data_json ? JSON.parse(n.data_json) : null,
+      created_at: iso(n.created_at), read: n.read_at != null,
+    }));
+  }
+
+  async markNotificationsRead(s: Session | null) {
+    const me = this.require(s);
+    await this.run("UPDATE notifications SET read_at = ? WHERE profile_id = ? AND read_at IS NULL", this.now(), me.profile.id);
+    return { ok: true };
+  }
+
+  // ─────────────── قائمة الانتظار ───────────────
+
+  async joinWaitlist(s: Session | null, staffId: string, serviceId: string, date: string) {
+    const me = this.require(s, ["customer"]);
+    if (!isValidDate(String(date ?? ""))) throw new ApiError("validation", "تاريخ غير صالح.");
+    const now = this.now();
+    if (date < today(now) || date > addDays(today(now), 30)) throw new ApiError("validation", "التاريخ خارج فترة الحجز.");
+    return this.inTx(async (m) => {
+      const st = await m.staffRow(staffId);
+      if (!st || !st.is_active) throw new ApiError("staffUnavailable");
+      if (!(await m.linked(staffId, serviceId))) throw new ApiError("staffUnavailable", "الطبيب لا يقدم هذه الخدمة.");
+      const existing = await m.one<{ id: string }>(
+        "SELECT id FROM waitlist WHERE customer_id = ? AND staff_id = ? AND date = ? AND notified_at IS NULL",
+        me.profile.id, staffId, date,
+      );
+      if (existing) return m.waitlistJson(existing.id);
+      const wid = id("wl");
+      await m.run(
+        "INSERT INTO waitlist (id, customer_id, staff_id, service_id, date, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+        wid, me.profile.id, staffId, serviceId, date, m.now(),
+      );
+      return m.waitlistJson(wid);
+    });
+  }
+
+  private async waitlistJson(wid: string) {
+    const w = (await this.one<{ id: string; staff_id: string; service_id: string; date: string; created_at: number; notified_at: number | null }>(
+      "SELECT * FROM waitlist WHERE id = ?",
+      wid,
+    ))!;
+    const st = await this.staffRow(w.staff_id);
+    const sv = await this.serviceRow(w.service_id);
+    return {
+      id: w.id, staff_id: w.staff_id, service_id: w.service_id, date: w.date,
+      staff_name: st ? ((await this.profile(st.user_id))?.full_name ?? "—") : "—",
+      service_name: sv?.name ?? "—",
+      created_at: iso(w.created_at), notified: w.notified_at != null,
+    };
+  }
+
+  async myWaitlist(s: Session | null) {
+    const me = this.require(s, ["customer"]);
+    const rows = await this.all<{ id: string }>(
+      "SELECT id FROM waitlist WHERE customer_id = ? AND date >= ? ORDER BY date",
+      me.profile.id, today(this.now()),
+    );
+    return Promise.all(rows.map((r) => this.waitlistJson(r.id)));
+  }
+
+  async leaveWaitlist(s: Session | null, wid: string) {
+    const me = this.require(s, ["customer"]);
+    await this.run("DELETE FROM waitlist WHERE id = ? AND customer_id = ?", wid, me.profile.id);
+    return { ok: true };
+  }
+
+  /** عند تحرر موعد: إشعار كل من ينتظر هذا الطبيب في ذلك اليوم. */
+  private async notifyWaitlist(b: BookingRow) {
+    const date = localDateOf(b.starts_at);
+    const waiting = await this.all<{ id: string; customer_id: string; service_id: string }>(
+      "SELECT id, customer_id, service_id FROM waitlist WHERE staff_id = ? AND date = ? AND notified_at IS NULL AND customer_id != ?",
+      b.staff_id, date, b.customer_id,
+    );
+    if (!waiting.length) return;
+    const st = await this.staffRow(b.staff_id);
+    const doctor = st ? ((await this.profile(st.user_id))?.full_name ?? "الطبيب") : "الطبيب";
+    const hh = String(Math.floor(localMinuteOf(b.starts_at) / 60)).padStart(2, "0");
+    const mm = String(localMinuteOf(b.starts_at) % 60).padStart(2, "0");
+    for (const w of waiting) {
+      await this.notify(
+        w.customer_id, "waitlist", "فضي موعد! 🎉",
+        `أصبح موعد ${hh}:${mm} يوم ${date} متاحاً عند ${doctor}. احجزه قبل غيرك.`,
+        { staff_id: b.staff_id, service_id: w.service_id, starts_at: iso(b.starts_at) },
+      );
+      await this.run("UPDATE waitlist SET notified_at = ? WHERE id = ?", this.now(), w.id);
+    }
+  }
+
+  // ─────────────── السجل الطبي (ملاحظات الزيارة) ───────────────
+
+  /** الطبيب المخصص فقط يكتب، وبعد بدء الموعد. المراجع يقرأ ملاحظات زياراته. المدير لا يرى السجل الطبي. */
+  async saveVisitNote(
+    s: Session | null,
+    bookingId: string,
+    body: { diagnosis?: string; prescription?: string; advice?: string; followUpDays?: number | null },
+  ) {
+    const me = this.require(s, ["staff"]);
+    const clean = (v: unknown) => (v == null ? null : String(v).trim().slice(0, 2000) || null);
+    const follow = body.followUpDays == null || body.followUpDays === ("" as unknown) ? null : Number(body.followUpDays);
+    if (follow != null && (!Number.isInteger(follow) || follow < 1 || follow > 365)) {
+      throw new ApiError("validation", "موعد المراجعة بين 1 و365 يوماً.");
+    }
+    const diagnosis = clean(body.diagnosis), prescription = clean(body.prescription), advice = clean(body.advice);
+    if (!diagnosis && !prescription && !advice && follow == null) throw new ApiError("validation", "اكتب ملاحظة واحدة على الأقل.");
+    return this.inTx(async (m) => {
+      const b = await m.bookingRow(bookingId);
+      if (!b) throw new ApiError("notFound");
+      if (b.staff_id !== me.staffId) throw new ApiError("forbidden");
+      if (b.status === "cancelled") throw new ApiError("invalidState", "لا ملاحظات لموعد ملغى.");
+      if (m.now() < b.starts_at) throw new ApiError("invalidState", "تُكتب الملاحظات بعد بدء الموعد.");
+      const existed = await m.one("SELECT 1 AS x FROM visit_notes WHERE booking_id = ?", b.id);
+      await m.run(
+        `INSERT INTO visit_notes (booking_id, staff_id, customer_id, diagnosis, prescription, advice, follow_up_days, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(booking_id) DO UPDATE SET diagnosis = excluded.diagnosis, prescription = excluded.prescription,
+           advice = excluded.advice, follow_up_days = excluded.follow_up_days, updated_at = excluded.updated_at`,
+        b.id, b.staff_id, b.customer_id, diagnosis, prescription, advice, follow, m.now(),
+      );
+      if (!existed) {
+        await m.notify(b.customer_id, "visit_note", "ملاحظات زيارتك جاهزة", `أضاف ${me.profile.full_name} ملاحظات وتوصيات زيارتك.`, { booking_id: b.id });
+      }
+      return m.noteJson(b.id);
+    });
+  }
+
+  private async noteJson(bookingId: string) {
+    const n = await this.one<{ booking_id: string; diagnosis: string | null; prescription: string | null; advice: string | null; follow_up_days: number | null; updated_at: number }>(
+      "SELECT * FROM visit_notes WHERE booking_id = ?",
+      bookingId,
+    );
+    return n ? { ...n, updated_at: iso(n.updated_at) } : null;
+  }
+
+  async getVisitNote(s: Session | null, bookingId: string) {
+    const me = this.require(s, ["customer", "staff"]);
+    const b = await this.bookingRow(bookingId);
+    if (!b) throw new ApiError("notFound");
+    if (me.profile.role === "customer" && b.customer_id !== me.profile.id) throw new ApiError("forbidden");
+    if (me.profile.role === "staff" && b.staff_id !== me.staffId) throw new ApiError("forbidden");
+    return this.noteJson(b.id);
+  }
+
+  // ─────────────── ملف الطبيب ───────────────
+
+  async doctorProfile(staffId: string) {
+    const st = await this.staffRow(staffId);
+    if (!st || !st.is_active) throw new ApiError("staffUnavailable");
+    const extra = (await this.one<{ bio: string | null; experience_years: number | null; languages: string | null; education: string | null }>(
+      "SELECT bio, experience_years, languages, education FROM staff WHERE id = ?",
+      staffId,
+    ))!;
+    const patients = (await this.one<{ n: number }>(
+      "SELECT COUNT(DISTINCT customer_id) AS n FROM bookings WHERE staff_id = ? AND status = 'completed'",
+      staffId,
+    ))!.n;
+    const [staff, hours, reviews] = await Promise.all([
+      this.staffJson(st),
+      this.all<HoursRow>("SELECT * FROM working_hours WHERE staff_id = ? ORDER BY weekday, start_minute", staffId),
+      this.staffReviews(staffId),
+    ]);
+    return {
+      staff,
+      bio: extra.bio,
+      experience_years: extra.experience_years,
+      languages: extra.languages,
+      education: extra.education,
+      patients_count: Number(patients),
+      hours,
+      reviews: reviews.slice(0, 3),
+    };
+  }
+
+  private async writeDoctorProfile(staffId: string, body: { bio?: string; experienceYears?: number | null; languages?: string; education?: string }) {
+    const years = body.experienceYears == null ? null : Number(body.experienceYears);
+    if (years != null && (!Number.isInteger(years) || years < 0 || years > 70)) throw new ApiError("validation", "سنوات الخبرة غير صحيحة.");
+    const t = (v: unknown, max: number) => (v == null ? null : String(v).trim().slice(0, max) || null);
+    await this.run(
+      "UPDATE staff SET bio = ?, experience_years = ?, languages = ?, education = ? WHERE id = ?",
+      t(body.bio, 1000), years, t(body.languages, 200), t(body.education, 1000), staffId,
+    );
+    return this.doctorProfile(staffId);
+  }
+
+  async adminUpdateDoctorProfile(s: Session | null, staffId: string, body: Parameters<Mawidi["writeDoctorProfile"]>[1]) {
+    this.require(s, ["admin"]);
+    if (!(await this.staffRow(staffId))) throw new ApiError("notFound");
+    return this.writeDoctorProfile(staffId, body);
+  }
+
+  async updateMyDoctorProfile(s: Session | null, body: Parameters<Mawidi["writeDoctorProfile"]>[1]) {
+    const me = this.require(s, ["staff"]);
+    return this.writeDoctorProfile(me.staffId!, body);
+  }
+
+  // ─────────────── أفراد العائلة ───────────────
+
+  async listFamily(s: Session | null) {
+    const me = this.require(s, ["customer"]);
+    return this.all("SELECT id, full_name, relation, birth_year FROM dependents WHERE owner_id = ? ORDER BY created_at", me.profile.id);
+  }
+
+  async addFamilyMember(s: Session | null, body: { fullName?: string; relation?: string; birthYear?: number | null }) {
+    const me = this.require(s, ["customer"]);
+    const name = String(body.fullName ?? "").trim();
+    const relation = String(body.relation ?? "").trim();
+    if (name.length < 2 || name.length > 60) throw new ApiError("validation", "اكتب الاسم الكامل.");
+    if (!relation || relation.length > 30) throw new ApiError("validation", "اختر صلة القرابة.");
+    const year = body.birthYear == null ? null : Number(body.birthYear);
+    const thisYear = new Date(this.now()).getUTCFullYear();
+    if (year != null && (!Number.isInteger(year) || year < 1900 || year > thisYear)) throw new ApiError("validation", "سنة الميلاد غير صحيحة.");
+    const count = (await this.one<{ n: number }>("SELECT COUNT(*) AS n FROM dependents WHERE owner_id = ?", me.profile.id))!.n;
+    if (Number(count) >= 10) throw new ApiError("validation", "الحد الأقصى 10 أفراد.");
+    const did = id("dp");
+    await this.run(
+      "INSERT INTO dependents (id, owner_id, full_name, relation, birth_year, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+      did, me.profile.id, name, relation, year, this.now(),
+    );
+    return this.one("SELECT id, full_name, relation, birth_year FROM dependents WHERE id = ?", did);
+  }
+
+  async removeFamilyMember(s: Session | null, did: string) {
+    const me = this.require(s, ["customer"]);
+    await this.run("DELETE FROM dependents WHERE id = ? AND owner_id = ?", did, me.profile.id);
+    return { ok: true };
   }
 
   // ─────────────── الإدارة ───────────────

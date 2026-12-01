@@ -95,7 +95,7 @@ route("GET", "/api/staff/:id/availability", (c) => app.getAvailability(c.p[0], N
 route("GET", "/api/slots", (c) => app.getSlots(c.q.get("serviceId") ?? "", c.q.get("staffId") ?? "", c.q.get("date") ?? ""));
 
 // الحجوزات
-route("POST", "/api/bookings", (c) => app.createBooking(c.s, c.body.serviceId, c.body.staffId, c.body.startsAt));
+route("POST", "/api/bookings", (c) => app.createBooking(c.s, c.body.serviceId, c.body.staffId, c.body.startsAt, c.body.dependentId));
 route("GET", "/api/bookings/find", (c) => app.findMyBooking(c.s, c.q.get("serviceId") ?? "", c.q.get("staffId") ?? "", c.q.get("startsAt") ?? ""));
 route("GET", "/api/bookings/mine", (c) => app.myBookings(c.s));
 route("GET", "/api/bookings/staff", (c) => app.staffBookings(c.s));
@@ -106,6 +106,19 @@ route("POST", "/api/bookings/:id/cancel", (c) => app.cancelBooking(c.s, c.p[0], 
 route("POST", "/api/bookings/:id/complete", (c) => app.completeBooking(c.s, c.p[0]));
 route("POST", "/api/bookings/:id/review", (c) => app.submitReview(c.s, c.p[0], c.body.rating, c.body.comment));
 route("GET", "/api/staff/:id/reviews", (c) => app.staffReviews(c.p[0]));
+route("GET", "/api/staff/:id/profile", (c) => app.doctorProfile(c.p[0]));
+route("PUT", "/api/me/doctor-profile", (c) => app.updateMyDoctorProfile(c.s, c.body));
+route("PUT", "/api/admin/staff/:id/profile", (c) => app.adminUpdateDoctorProfile(c.s, c.p[0], c.body));
+route("GET", "/api/bookings/:id/note", (c) => app.getVisitNote(c.s, c.p[0]));
+route("PUT", "/api/bookings/:id/note", (c) => app.saveVisitNote(c.s, c.p[0], c.body));
+route("GET", "/api/notifications", (c) => app.listNotifications(c.s));
+route("POST", "/api/notifications/read", (c) => app.markNotificationsRead(c.s));
+route("GET", "/api/waitlist", (c) => app.myWaitlist(c.s));
+route("POST", "/api/waitlist", (c) => app.joinWaitlist(c.s, c.body.staffId, c.body.serviceId, c.body.date));
+route("DELETE", "/api/waitlist/:id", (c) => app.leaveWaitlist(c.s, c.p[0]));
+route("GET", "/api/family", (c) => app.listFamily(c.s));
+route("POST", "/api/family", (c) => app.addFamilyMember(c.s, c.body));
+route("DELETE", "/api/family/:id", (c) => app.removeFamilyMember(c.s, c.p[0]));
 
 // الإدارة
 route("GET", "/api/admin/stats", (c) => app.stats(c.s));
