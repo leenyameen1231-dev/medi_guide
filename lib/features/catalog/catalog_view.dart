@@ -11,6 +11,7 @@ import '../booking/booking_flow_controller.dart';
 import '../../core/clock.dart';
 import '../../shared/premium.dart';
 import '../doctors/doctor_widgets.dart';
+import '../doctors/doctors_map_view.dart';
 import '../doctors/favorites_controller.dart';
 import '../home/home_shell.dart';
 import '../doctors/location_controller.dart';
@@ -118,7 +119,14 @@ class CatalogView extends GetView<CatalogController> {
                         );
                       },
                     ),
-                    SectionTitle('أطباؤنا', trailing: Text('${staff.length}')),
+                    SectionTitle(
+                      'أطباؤنا (${staff.length})',
+                      trailing: TextButton.icon(
+                        onPressed: openDoctorsMap,
+                        icon: const Icon(Icons.map_rounded, size: 18),
+                        label: const Text('الخريطة'),
+                      ),
+                    ),
                     const LocationBar(),
                     const SizedBox(height: 10),
                     Obx(

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../core/clock.dart';
+import '../../core/local_notifications.dart';
 import '../../data/models/models.dart';
 import '../../data/models/views.dart';
 import '../../data/repositories.dart';
@@ -27,7 +28,11 @@ class MyBookingsController extends GetxController {
     load();
   }
 
-  Future<void> load() => state.load(_repo.myBookings);
+  Future<void> load() async {
+    await state.load(_repo.myBookings);
+    final data = state.value.data;
+    if (data != null) LocalNotifications.syncReminders(data, now);
+  }
 
   List<BookingView> visible(List<BookingView> all, [MyBookingsTab? forTab]) {
     final t = forTab ?? tab.value;

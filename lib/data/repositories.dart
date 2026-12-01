@@ -37,6 +37,9 @@ class CatalogRepository {
   Future<List<Service>> services() => guard(_ds.listServices);
   Future<List<StaffSummary>> staff() => guard(_ds.listStaff);
   Future<List<StaffSummary>> eligibleStaff(String serviceId) => guard(() => _ds.listEligibleStaff(serviceId));
+  Future<DoctorProfile> doctorProfile(String staffId) => guard(() => _ds.getDoctorProfile(staffId));
+  Future<DoctorProfile> updateMyDoctorProfile(DoctorProfileInput input) =>
+      guard(() => _ds.updateMyDoctorProfile(input));
 }
 
 class BookingResult {
@@ -66,7 +69,12 @@ class BookingRepository {
   LocalDate lastBookableDate(DateTime now) => SlotEngine(CenterTime.instance).lastBookableDate(now);
 
   /// ينشئ الحجز مع استعادة آمنة عند فقد الرد: يبحث عن الحجز قبل التكرار.
-  Future<BookingResult> create({required String serviceId, required String staffId, required DateTime startsAt}) async {
+  Future<BookingResult> create({
+    required String serviceId,
+    required String staffId,
+    required DateTime startsAt,
+    String? dependentId,
+  }) async {
     final key = _key(serviceId, staffId, startsAt);
     if (_pendingKey == key) {
       final found = await guard(() => _ds.findMyBooking(serviceId: serviceId, staffId: staffId, startsAt: startsAt));
@@ -76,7 +84,12 @@ class BookingRepository {
       }
     }
     try {
-      final b = await _ds.createBooking(serviceId: serviceId, staffId: staffId, startsAt: startsAt);
+      final b = await _ds.createBooking(
+        serviceId: serviceId,
+        staffId: staffId,
+        startsAt: startsAt,
+        dependentId: dependentId,
+      );
       _pendingKey = null;
       return BookingResult(b);
     } on DataException catch (e) {
@@ -100,6 +113,18 @@ class BookingRepository {
       guard(() => _ds.listAllBookings(f));
   Future<Booking> cancel(String id, {String? reason}) => guard(() => _ds.cancelBooking(id, reason: reason));
   Future<Booking> complete(String id) => guard(() => _ds.completeBooking(id));
+  Future<VisitNote?> visitNote(String bookingId) => guard(() => _ds.getVisitNote(bookingId));
+  Future<VisitNote> saveVisitNote(String bookingId, VisitNote note) => guard(() => _ds.saveVisitNote(bookingId, note));
+  Future<WaitlistEntry> joinWaitlist(String staffId, String serviceId, LocalDate date) =>
+      guard(() => _ds.joinWaitlist(staffId, serviceId, date));
+  Future<List<WaitlistEntry>> myWaitlist() => guard(_ds.listMyWaitlist);
+  Future<void> leaveWaitlist(String id) => guard(() => _ds.leaveWaitlist(id));
+  Future<List<AppNotification>> notifications() => guard(_ds.listNotifications);
+  Future<void> markNotificationsRead() => guard(_ds.markNotificationsRead);
+  Future<List<FamilyMember>> family() => guard(_ds.listFamily);
+  Future<FamilyMember> addFamilyMember(String name, String relation, int? birthYear) =>
+      guard(() => _ds.addFamilyMember(name, relation, birthYear));
+  Future<void> removeFamilyMember(String id) => guard(() => _ds.removeFamilyMember(id));
   Future<Review> review(String bookingId, int rating, String? comment) =>
       guard(() => _ds.submitReview(bookingId, rating, comment: comment));
   Future<List<Review>> staffReviews(String staffId) => guard(() => _ds.listStaffReviews(staffId));
@@ -141,6 +166,8 @@ class AdminRepository {
       guard(() => _ds.adminSetStaffService(staffId, serviceId, linked));
 
   Future<StaffSchedule> schedule(String staffId) => guard(() => _ds.adminStaffSchedule(staffId));
+  Future<DoctorProfile> updateDoctorProfile(String staffId, DoctorProfileInput input) =>
+      guard(() => _ds.adminUpdateDoctorProfile(staffId, input));
   Future<WorkingHours> addHours(String staffId, int weekday, int start, int end) =>
       guard(() => _ds.adminAddWorkingHours(staffId, weekday, start, end));
   Future<WorkingHours> updateHours(String id, int start, int end) =>

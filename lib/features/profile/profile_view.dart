@@ -5,7 +5,11 @@ import '../../app/routes.dart';
 import '../../app/theme.dart';
 import '../../data/models/models.dart';
 import '../../shared/widgets.dart';
+import '../../data/models/views.dart';
+import '../../data/repositories.dart';
 import '../auth/login_view.dart';
+import '../doctors/doctor_profile_view.dart';
+import '../family/family_view.dart';
 import '../auth/session_controller.dart';
 
 /// الحساب: تعديل الاسم فقط، التبديل، الخروج، إعادة الضبط (FR-02/03/27).
@@ -51,6 +55,29 @@ class ProfileView extends StatelessWidget {
           Card(
             child: Column(
               children: [
+                if (info?.role == Role.customer)
+                  ListTile(
+                    leading: const Icon(Icons.family_restroom_rounded),
+                    title: const Text('أفراد العائلة'),
+                    subtitle: const Text('احجز لأطفالك ووالديك من حسابك'),
+                    trailing: const Icon(Icons.chevron_left_rounded),
+                    onTap: () => Get.to(() => const FamilyView()),
+                  ),
+                if (info?.role == Role.staff && info?.staffId != null)
+                  ListTile(
+                    leading: const Icon(Icons.badge_rounded),
+                    title: const Text('ملفي التعريفي'),
+                    subtitle: const Text('النبذة والخبرة والشهادات التي يراها المرضى'),
+                    trailing: const Icon(Icons.chevron_left_rounded),
+                    onTap: () async {
+                      final repo = Get.find<CatalogRepository>();
+                      DoctorProfile? current;
+                      try {
+                        current = await repo.doctorProfile(info!.staffId!);
+                      } catch (_) {}
+                      await showDoctorProfileEditor(current: current, onSave: repo.updateMyDoctorProfile);
+                    },
+                  ),
                 if (info != null)
                   ListTile(
                     leading: const Icon(Icons.badge_outlined),

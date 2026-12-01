@@ -161,12 +161,18 @@ class RemoteDataSource implements DataSource {
     required String serviceId,
     required String staffId,
     required DateTime startsAt,
+    String? dependentId,
   }) async => Booking.fromJson(
     _map(
       await _call(
         'POST',
         '/api/bookings',
-        body: {'serviceId': serviceId, 'staffId': staffId, 'startsAt': startsAt.toUtc().toIso8601String()},
+        body: {
+          'serviceId': serviceId,
+          'staffId': staffId,
+          'startsAt': startsAt.toUtc().toIso8601String(),
+          'dependentId': dependentId,
+        },
         unknownOnNetworkError: true,
       ),
     ),
@@ -216,6 +222,72 @@ class RemoteDataSource implements DataSource {
   Future<Booking> completeBooking(String bookingId) async => Booking.fromJson(
     _map(await _call('POST', '/api/bookings/${Uri.encodeComponent(bookingId)}/complete', body: const {})),
   );
+
+  // ─────────────── الإشعارات وقائمة الانتظار ───────────────
+
+  @override
+  Future<List<AppNotification>> listNotifications() async =>
+      _list(await _call('GET', '/api/notifications')).map(notificationFromJson).toList();
+
+  @override
+  Future<void> markNotificationsRead() async => _call('POST', '/api/notifications/read', body: const {});
+
+  @override
+  Future<WaitlistEntry> joinWaitlist(String staffId, String serviceId, LocalDate date) async => waitlistFromJson(
+    _map(await _call('POST', '/api/waitlist', body: {'staffId': staffId, 'serviceId': serviceId, 'date': '$date'})),
+  );
+
+  @override
+  Future<List<WaitlistEntry>> listMyWaitlist() async =>
+      _list(await _call('GET', '/api/waitlist')).map(waitlistFromJson).toList();
+
+  @override
+  Future<void> leaveWaitlist(String id) async => _call('DELETE', '/api/waitlist/${Uri.encodeComponent(id)}');
+
+  // ─────────────── السجل الطبي ───────────────
+
+  @override
+  Future<VisitNote?> getVisitNote(String bookingId) async {
+    final r = await _call('GET', '/api/bookings/${Uri.encodeComponent(bookingId)}/note');
+    return r == null ? null : visitNoteFromJson(_map(r));
+  }
+
+  @override
+  Future<VisitNote> saveVisitNote(String bookingId, VisitNote note) async => visitNoteFromJson(
+    _map(await _call('PUT', '/api/bookings/${Uri.encodeComponent(bookingId)}/note', body: note.toJson())),
+  );
+
+  // ─────────────── ملف الطبيب ───────────────
+
+  @override
+  Future<DoctorProfile> getDoctorProfile(String staffId) async =>
+      doctorProfileFromJson(_map(await _call('GET', '/api/staff/${Uri.encodeComponent(staffId)}/profile')));
+
+  @override
+  Future<DoctorProfile> adminUpdateDoctorProfile(String staffId, DoctorProfileInput input) async =>
+      doctorProfileFromJson(
+        _map(await _call('PUT', '/api/admin/staff/${Uri.encodeComponent(staffId)}/profile', body: input.toJson())),
+      );
+
+  @override
+  Future<DoctorProfile> updateMyDoctorProfile(DoctorProfileInput input) async =>
+      doctorProfileFromJson(_map(await _call('PUT', '/api/me/doctor-profile', body: input.toJson())));
+
+  // ─────────────── أفراد العائلة ───────────────
+
+  @override
+  Future<List<FamilyMember>> listFamily() async =>
+      _list(await _call('GET', '/api/family')).map(familyFromJson).toList();
+
+  @override
+  Future<FamilyMember> addFamilyMember(String fullName, String relation, int? birthYear) async => familyFromJson(
+    _map(
+      await _call('POST', '/api/family', body: {'fullName': fullName, 'relation': relation, 'birthYear': birthYear}),
+    ),
+  );
+
+  @override
+  Future<void> removeFamilyMember(String id) async => _call('DELETE', '/api/family/${Uri.encodeComponent(id)}');
 
   // ─────────────── التقييمات ───────────────
 
@@ -391,7 +463,9 @@ String networkErrorText(Object e, String host) {
         'فعّل «DNS خاص» من إعدادات الموبايل (dns.google) أو استخدم VPN ثم أعد المحاولة.';
   } else if (lower.contains('handshake') || lower.contains('certificate')) {
     hint = 'فشل الاتصال الآمن مع السيرفر (شهادة). تأكد من تاريخ ووقت الموبايل أو جرّب شبكة أخرى.';
-  } else if (lower.contains('connection refused') || lower.contains('connection reset') || lower.contains('network is unreachable')) {
+  } else if (lower.contains('connection refused') ||
+      lower.contains('connection reset') ||
+      lower.contains('network is unreachable')) {
     hint = 'تم رفض الاتصال أو قطعه. تأكد من الإنترنت وجرّب شبكة أخرى.';
   } else {
     hint = 'تعذر الاتصال بالسيرفر. تأكد من الإنترنت وحاول مجدداً.';

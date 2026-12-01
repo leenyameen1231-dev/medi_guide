@@ -27,13 +27,39 @@ abstract class DataSource {
   Future<List<Slot>> getAvailableSlots({required String serviceId, required String staffId, required LocalDate date});
 
   // الحجوزات
-  Future<Booking> createBooking({required String serviceId, required String staffId, required DateTime startsAt});
+  Future<Booking> createBooking({
+    required String serviceId,
+    required String staffId,
+    required DateTime startsAt,
+    String? dependentId,
+  });
   Future<Booking?> findMyBooking({required String serviceId, required String staffId, required DateTime startsAt});
   Future<List<BookingView>> listMyBookings();
   Future<List<BookingView>> listStaffBookings();
   Future<List<BookingView>> listAllBookings([BookingFilter filter = const BookingFilter()]);
   Future<Booking> cancelBooking(String bookingId, {String? reason});
   Future<Booking> completeBooking(String bookingId);
+
+  // الإشعارات وقائمة الانتظار
+  Future<List<AppNotification>> listNotifications();
+  Future<void> markNotificationsRead();
+  Future<WaitlistEntry> joinWaitlist(String staffId, String serviceId, LocalDate date);
+  Future<List<WaitlistEntry>> listMyWaitlist();
+  Future<void> leaveWaitlist(String id);
+
+  // السجل الطبي
+  Future<VisitNote?> getVisitNote(String bookingId);
+  Future<VisitNote> saveVisitNote(String bookingId, VisitNote note);
+
+  // ملف الطبيب
+  Future<DoctorProfile> getDoctorProfile(String staffId);
+  Future<DoctorProfile> adminUpdateDoctorProfile(String staffId, DoctorProfileInput input);
+  Future<DoctorProfile> updateMyDoctorProfile(DoctorProfileInput input);
+
+  // أفراد العائلة
+  Future<List<FamilyMember>> listFamily();
+  Future<FamilyMember> addFamilyMember(String fullName, String relation, int? birthYear);
+  Future<void> removeFamilyMember(String id);
 
   // التقييمات
   Future<Review> submitReview(String bookingId, int rating, {String? comment});

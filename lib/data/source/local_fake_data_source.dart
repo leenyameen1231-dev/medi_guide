@@ -362,53 +362,57 @@ class LocalFakeDataSource implements DataSource {
   /// يقبل الخدمة والطبيب والبداية فقط. المالك والنهاية والسعر والعملة والحالة
   /// تُشتق هنا (FR-13، AC-SEC-04/05).
   @override
-  Future<Booking> createBooking({required String serviceId, required String staffId, required DateTime startsAt}) =>
-      _write((db) {
-        final s = _require(db);
-        if (s.role != Role.customer) {
-          throw DataException(ErrorCode.forbidden, 'الحجز متاح للمراجعين لأنفسهم فقط.');
-        }
-        final start = startsAt.toUtc();
-        final now = clock.now();
+  Future<Booking> createBooking({
+    required String serviceId,
+    required String staffId,
+    required DateTime startsAt,
+    String? dependentId,
+  }) => _write((db) {
+    final s = _require(db);
+    if (s.role != Role.customer) {
+      throw DataException(ErrorCode.forbidden, 'الحجز متاح للمراجعين لأنفسهم فقط.');
+    }
+    final start = startsAt.toUtc();
+    final now = clock.now();
 
-        final service = db.services.where((x) => x.id == serviceId).firstOrNull;
-        if (service == null || !service.isActive) throw DataException(ErrorCode.serviceUnavailable);
-        final st = db.staff.where((x) => x.id == staffId).firstOrNull;
-        if (st == null || !st.isActive) throw DataException(ErrorCode.staffUnavailable);
-        if (!db.staffServices.any((l) => l.staffId == staffId && l.serviceId == serviceId)) {
-          throw DataException(ErrorCode.staffUnavailable, 'الطبيب المختار لا يقدم هذه الخدمة.');
-        }
-        if (!start.isAfter(now)) {
-          throw DataException(ErrorCode.invalidSlot, 'لا يمكن الحجز في وقت حالي أو ماضٍ.');
-        }
-        if (!start.isBefore(engine.horizonEnd(now))) {
-          throw DataException(ErrorCode.invalidSlot, 'الحجز متاح حتى نهاية اليوم الثلاثين القادم فقط.');
-        }
-        if (!engine.isOnGrid(db.workingHours, staffId, start)) {
-          throw DataException(ErrorCode.invalidSlot, 'الموعد خارج دوام الطبيب أو لا يطابق شبكة المواعيد.');
-        }
-        final end = start.add(SlotEngine.slotDuration);
-        if (db.timeOff.any((t) => t.staffId == staffId && t.overlaps(start, end))) {
-          throw DataException(ErrorCode.staffUnavailable, 'الطبيب غير متاح في هذا الوقت.');
-        }
-        if (db.bookings.any((b) => b.staffId == staffId && b.status.blocksSlot && b.overlaps(start, end))) {
-          throw DataException(ErrorCode.slotTaken);
-        }
-        final booking = Booking(
-          id: db.nextId('bk'),
-          customerId: s.profile.id,
-          staffId: staffId,
-          serviceId: serviceId,
-          startsAt: start,
-          endsAt: end,
-          status: BookingStatus.confirmed,
-          priceAtBooking: service.priceMinor,
-          currencyAtBooking: service.currencyCode,
-          createdAt: now,
-        );
-        db.bookings.add(booking);
-        return booking;
-      });
+    final service = db.services.where((x) => x.id == serviceId).firstOrNull;
+    if (service == null || !service.isActive) throw DataException(ErrorCode.serviceUnavailable);
+    final st = db.staff.where((x) => x.id == staffId).firstOrNull;
+    if (st == null || !st.isActive) throw DataException(ErrorCode.staffUnavailable);
+    if (!db.staffServices.any((l) => l.staffId == staffId && l.serviceId == serviceId)) {
+      throw DataException(ErrorCode.staffUnavailable, 'الطبيب المختار لا يقدم هذه الخدمة.');
+    }
+    if (!start.isAfter(now)) {
+      throw DataException(ErrorCode.invalidSlot, 'لا يمكن الحجز في وقت حالي أو ماضٍ.');
+    }
+    if (!start.isBefore(engine.horizonEnd(now))) {
+      throw DataException(ErrorCode.invalidSlot, 'الحجز متاح حتى نهاية اليوم الثلاثين القادم فقط.');
+    }
+    if (!engine.isOnGrid(db.workingHours, staffId, start)) {
+      throw DataException(ErrorCode.invalidSlot, 'الموعد خارج دوام الطبيب أو لا يطابق شبكة المواعيد.');
+    }
+    final end = start.add(SlotEngine.slotDuration);
+    if (db.timeOff.any((t) => t.staffId == staffId && t.overlaps(start, end))) {
+      throw DataException(ErrorCode.staffUnavailable, 'الطبيب غير متاح في هذا الوقت.');
+    }
+    if (db.bookings.any((b) => b.staffId == staffId && b.status.blocksSlot && b.overlaps(start, end))) {
+      throw DataException(ErrorCode.slotTaken);
+    }
+    final booking = Booking(
+      id: db.nextId('bk'),
+      customerId: s.profile.id,
+      staffId: staffId,
+      serviceId: serviceId,
+      startsAt: start,
+      endsAt: end,
+      status: BookingStatus.confirmed,
+      priceAtBooking: service.priceMinor,
+      currencyAtBooking: service.currencyCode,
+      createdAt: now,
+    );
+    db.bookings.add(booking);
+    return booking;
+  });
 
   /// بحث في حجوزات صاحب الجلسة عن حجز مطابق — لاستعادة فقد الرد (FR-25).
   @override
@@ -514,6 +518,72 @@ class LocalFakeDataSource implements DataSource {
     db.bookings[i] = updated;
     return updated;
   });
+
+  // ───────── ميزات تحتاج السيرفر المشترك (تعمل بحد أدنى محلياً) ─────────
+
+  static DataException _needsServer() =>
+      DataException(ErrorCode.forbidden, 'هذه الميزة متاحة عند الاتصال بالسيرفر المشترك.');
+
+  @override
+  Future<List<AppNotification>> listNotifications() async => const [];
+
+  @override
+  Future<void> markNotificationsRead() async {}
+
+  @override
+  Future<WaitlistEntry> joinWaitlist(String staffId, String serviceId, LocalDate date) async => throw _needsServer();
+
+  @override
+  Future<List<WaitlistEntry>> listMyWaitlist() async => const [];
+
+  @override
+  Future<void> leaveWaitlist(String id) async {}
+
+  @override
+  Future<VisitNote?> getVisitNote(String bookingId) async => null;
+
+  @override
+  Future<VisitNote> saveVisitNote(String bookingId, VisitNote note) async => throw _needsServer();
+
+  @override
+  Future<DoctorProfile> getDoctorProfile(String staffId) => _read((db) {
+    final st = db.staff.where((s) => s.id == staffId && s.isActive).firstOrNull;
+    if (st == null) throw DataException(ErrorCode.staffUnavailable);
+    final reviews =
+        (db.reviews.where((r) => r.staffId == staffId).toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt)))
+            .take(3)
+            .map((r) => _reviewView(db, r))
+            .toList();
+    return DoctorProfile(
+      staff: _staffSummary(db, st),
+      patientsCount: db.bookings
+          .where((b) => b.staffId == staffId && b.status == BookingStatus.completed)
+          .map((b) => b.customerId)
+          .toSet()
+          .length,
+      hours: db.workingHours.where((h) => h.staffId == staffId).toList()
+        ..sort(
+          (a, b) => a.weekday != b.weekday ? a.weekday.compareTo(b.weekday) : a.startMinute.compareTo(b.startMinute),
+        ),
+      reviews: reviews,
+    );
+  });
+
+  @override
+  Future<DoctorProfile> adminUpdateDoctorProfile(String staffId, DoctorProfileInput input) async =>
+      throw _needsServer();
+
+  @override
+  Future<DoctorProfile> updateMyDoctorProfile(DoctorProfileInput input) async => throw _needsServer();
+
+  @override
+  Future<List<FamilyMember>> listFamily() async => const [];
+
+  @override
+  Future<FamilyMember> addFamilyMember(String fullName, String relation, int? birthYear) async => throw _needsServer();
+
+  @override
+  Future<void> removeFamilyMember(String id) async {}
 
   // ───────────────────────── التقييمات ─────────────────────────
 

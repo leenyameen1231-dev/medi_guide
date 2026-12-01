@@ -12,6 +12,7 @@ import '../../data/models/views.dart';
 import '../../shared/widgets.dart';
 import '../catalog/catalog_view.dart';
 import '../home/home_shell.dart';
+import '../family/family_view.dart';
 import 'booking_flow_controller.dart';
 
 class BookingFlowView extends GetView<BookingFlowController> {
@@ -257,7 +258,14 @@ class _TimeStep extends GetView<BookingFlowController> {
               isEmpty: (l) => l.isEmpty,
               emptyIcon: Icons.event_busy_rounded,
               emptyTitle: 'لا مواعيد متاحة في هذا اليوم',
-              emptyMessage: 'اختر يوماً آخر من الشريط أعلاه.',
+              emptyMessage: 'اختر يوماً آخر، أو اطلب تنبيهاً إذا فضي موعد في هذا اليوم.',
+              emptyAction: Obx(
+                () => FilledButton.tonalIcon(
+                  onPressed: controller.joiningWaitlist.value ? null : controller.joinWaitlist,
+                  icon: const Icon(Icons.notifications_active_rounded),
+                  label: const Text('أعلمني إذا فضي موعد'),
+                ),
+              ),
               builder: (list) => _SlotGrid(slots: list),
             ),
           ),
@@ -352,6 +360,8 @@ class _ReviewStep extends GetView<BookingFlowController> {
             ),
           ),
         ),
+        const SizedBox(height: 12),
+        const _PatientPicker(),
         const SizedBox(height: 12),
         _Banner(
           text: 'يمكنك إلغاء الموعد بنفسك حتى ساعتين قبل بدايته. الدفع في المركز.',
@@ -533,4 +543,61 @@ class _Banner extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// لمن الحجز: لي أو لأحد أفراد العائلة.
+class _PatientPicker extends GetView<BookingFlowController> {
+  const _PatientPicker();
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                Icon(Icons.family_restroom_rounded, color: AppColors.gold),
+                SizedBox(width: 8),
+                Text('الحجز لـ', style: TextStyle(fontWeight: FontWeight.w800)),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Obx(
+              () => Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  ChoiceChip(
+                    label: const Text('أنا'),
+                    selected: controller.dependentId.value == null,
+                    onSelected: (_) => controller.dependentId.value = null,
+                  ),
+                  for (final f in controller.family)
+                    ChoiceChip(
+                      label: Text('${f.fullName} (${f.relation})'),
+                      selected: controller.dependentId.value == f.id,
+                      onSelected: (_) => controller.dependentId.value = f.id,
+                    ),
+                  ActionChip(
+                    avatar: const Icon(Icons.person_add_alt_1_rounded, size: 18),
+                    label: const Text('إضافة فرد'),
+                    onPressed: () async {
+                      final added = await showAddFamilyDialog();
+                      if (added != null) {
+                        await controller.loadFamily();
+                        controller.dependentId.value = added.id;
+                      }
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

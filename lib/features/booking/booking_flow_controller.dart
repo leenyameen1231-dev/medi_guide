@@ -8,6 +8,7 @@ import '../../data/models/views.dart';
 import '../../data/repositories.dart';
 import '../../shared/async_state.dart';
 import '../catalog/catalog_controller.dart';
+import '../../shared/widgets.dart';
 import '../my_bookings/my_bookings_controller.dart';
 
 class BookingArgs {
@@ -40,6 +41,11 @@ class BookingFlowController extends GetxController {
   final slot = Rxn<Slot>();
 
   final submitting = false.obs;
+
+  /// أفراد العائلة ولمن الحجز (null = لصاحب الحساب).
+  final family = <FamilyMember>[].obs;
+  final dependentId = RxnString();
+  final joiningWaitlist = false.obs;
   final submitError = Rxn<AppFailure>();
   final result = Rxn<BookingResult>();
 
@@ -61,6 +67,7 @@ class BookingFlowController extends GetxController {
     final args = Get.arguments is BookingArgs ? Get.arguments as BookingArgs : const BookingArgs();
     _presetStaffId = args.staffId;
     _presetStart = args.startsAt;
+    loadFamily();
     _start(args.serviceId);
   }
 
@@ -151,6 +158,28 @@ class BookingFlowController extends GetxController {
   }
 
   /// التوافر استرشادي؛ المصدر يعيد التحقق عند التأكيد (FR-12).
+  Future<void> loadFamily() async {
+    try {
+      family.assignAll(await _booking.family());
+    } catch (_) {}
+  }
+
+  String? get patientName => family.where((f) => f.id == dependentId.value).firstOrNull?.fullName;
+
+  /// قائمة الانتظار لليوم المختار عند هذا الطبيب.
+  Future<void> joinWaitlist() async {
+    if (joiningWaitlist.value) return;
+    joiningWaitlist.value = true;
+    try {
+      await _booking.joinWaitlist(doctor.value!.id, service.value!.id, date.value!);
+      showSuccess('سنرسل لك تنبيهاً فور توفر موعد عند ${doctor.value!.name} في هذا اليوم.');
+    } catch (e) {
+      showError(e);
+    } finally {
+      joiningWaitlist.value = false;
+    }
+  }
+
   Future<void> confirm() async {
     if (submitting.value) return;
     submitting.value = true;
@@ -160,6 +189,7 @@ class BookingFlowController extends GetxController {
         serviceId: service.value!.id,
         staffId: doctor.value!.id,
         startsAt: slot.value!.startsAt,
+        dependentId: dependentId.value,
       );
       step.value = BookingStep.done;
       if (Get.isRegistered<MyBookingsController>()) Get.find<MyBookingsController>().load();

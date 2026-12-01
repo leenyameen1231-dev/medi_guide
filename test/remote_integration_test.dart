@@ -25,7 +25,7 @@ void main() {
 
     // أقرب موعد متاح عند د. أحمد
     final days = await laptop.getStaffAvailability('st-a');
-    final slot = days.expand((d) => d.slots).first;
+    final slot = days.expand((d) => d.slots).firstWhere((s) => s.startsAt.isAfter(DateTime.now().toUtc().add(const Duration(hours: 3))));
     final b = await laptop.createBooking(serviceId: 'sv-general', staffId: 'st-a', startsAt: slot.startsAt);
     expect(b.status, BookingStatus.confirmed);
 
@@ -83,5 +83,33 @@ void main() {
     final d = device();
     await d.login('0944111222', '123456');
     await expectLater(d.adminStats, throwsA(isA<DataException>().having((e) => e.code, 'code', ErrorCode.forbidden)));
+  }, skip: skip);
+
+  test('الميزات الجديدة عبر الشبكة: ملف الطبيب، العائلة، قائمة الانتظار، الإشعارات', () async {
+    final sara = device();
+    await sara.login('0944111222', '123456');
+
+    final profile = await sara.getDoctorProfile('st-a');
+    expect(profile.bio, isNotNull);
+    expect(profile.hours, isNotEmpty);
+
+    final kid = await sara.addFamilyMember('طفل اختبار', 'ابن', 2020);
+    expect((await sara.listFamily()).any((f) => f.id == kid.id), isTrue);
+
+    final days = await sara.getStaffAvailability('st-a');
+    final slot = days.expand((d) => d.slots).firstWhere((s) => s.startsAt.isAfter(DateTime.now().toUtc().add(const Duration(hours: 3))));
+    final b = await sara.createBooking(serviceId: 'sv-general', staffId: 'st-a', startsAt: slot.startsAt, dependentId: kid.id);
+    final mine = await sara.listMyBookings();
+    expect(mine.firstWhere((v) => v.id == b.id).patientName, 'طفل اختبار');
+
+    final moh = device();
+    await moh.login('0933555777', '123456');
+    final day = CenterTime.instance.localDateOf(slot.startsAt);
+    await moh.joinWaitlist('st-a', 'sv-general', day);
+    await sara.cancelBooking(b.id);
+    final notes = await moh.listNotifications();
+    expect(notes.any((n) => n.kind == 'waitlist'), isTrue);
+    await moh.markNotificationsRead();
+    await sara.removeFamilyMember(kid.id);
   }, skip: skip);
 }

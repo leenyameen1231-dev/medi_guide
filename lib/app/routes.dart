@@ -12,6 +12,7 @@ import '../features/booking/booking_flow_view.dart';
 import '../features/catalog/catalog_controller.dart';
 import '../features/home/home_shell.dart';
 import '../features/my_bookings/my_bookings_controller.dart';
+import '../features/notifications/notifications_controller.dart';
 import '../features/onboarding/onboarding_view.dart';
 import '../features/profile/dev_tools_view.dart';
 import '../features/staff/staff_bookings_controller.dart';
@@ -59,6 +60,7 @@ abstract class Routes {
     Get.delete<BookingFlowController>(force: true);
     Get.delete<StaffDetailController>(force: true);
     Get.delete<SymptomsController>(force: true);
+    Get.delete<NotificationsController>(force: true);
   }
 }
 
@@ -72,5 +74,6 @@ class HomeBinding extends Bindings {
     Get.lazyPut(() => AdminBookingsController(Get.find(), Get.find(), Get.find()), fenix: true);
     Get.lazyPut(() => AdminCatalogController(Get.find(), Get.find()), fenix: true);
     Get.lazyPut(() => SymptomsController(Get.find(), Get.find(), Get.find(), Get.find()), fenix: true);
+    Get.lazyPut(() => NotificationsController(Get.find()), fenix: true);
   }
 }

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../data/models/models.dart';
 import '../../data/models/views.dart';
 import '../../shared/widgets.dart';
+import '../visit_notes/visit_notes.dart';
 import 'staff_bookings_controller.dart';
 
 class StaffBookingsView extends GetView<StaffBookingsController> {
@@ -88,6 +89,19 @@ class StaffBookingsView extends GetView<StaffBookingsController> {
                   }
                 }
               : null,
+        ),
+      );
+    }
+    if (b.status != BookingStatus.cancelled && !controller.now.isBefore(b.startsAt)) {
+      actions.insert(
+        0,
+        BusyButton(
+          label: v.hasNote ? 'تعديل ملاحظات الزيارة' : 'ملاحظات الزيارة',
+          icon: Icons.edit_note_rounded,
+          tonal: true,
+          onPressed: () async {
+            if (await showVisitNoteEditor(v)) await controller.load();
+          },
         ),
       );
     }

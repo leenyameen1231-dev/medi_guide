@@ -11,6 +11,7 @@ import '../auth/session_controller.dart';
 import '../auth/splash_view.dart';
 import '../catalog/catalog_view.dart';
 import '../my_bookings/my_bookings_view.dart';
+import '../notifications/notifications_view.dart';
 import '../profile/profile_view.dart';
 import '../staff/staff_bookings_view.dart';
 import '../symptoms/symptoms_view.dart';
@@ -111,6 +112,7 @@ class _HomeShellState extends State<HomeShell> {
             ],
           ),
           actions: [
+            if (info != null) const NotificationsBell(),
             if (info == null)
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),

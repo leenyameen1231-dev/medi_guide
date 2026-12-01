@@ -89,6 +89,8 @@ class BookingView {
     this.customerPhone,
     this.cancelledByName,
     this.myRating,
+    this.patientName,
+    this.hasNote = false,
   });
   final Booking booking;
   final String serviceName;
@@ -103,6 +105,12 @@ class BookingView {
 
   /// تقييم المراجع لهذه الزيارة إن وُجد (يظهر للمراجع نفسه فقط).
   final int? myRating;
+
+  /// اسم فرد العائلة إن كان الحجز له (وإلا فالحجز لصاحب الحساب).
+  final String? patientName;
+
+  /// للطبيب المخصص وللمراجع: هل توجد ملاحظات زيارة.
+  final bool hasNote;
 
   String get id => booking.id;
   BookingStatus get status => booking.status;
@@ -188,6 +196,8 @@ BookingView bookingViewFromJson(Map<String, Object?> j) => BookingView(
   customerPhone: j['customer_phone'] as String?,
   cancelledByName: j['cancelled_by_name'] as String?,
   myRating: (j['my_rating'] as num?)?.toInt(),
+  patientName: j['patient_name'] as String?,
+  hasNote: (j['has_note'] as bool?) ?? false,
 );
 
 Map<BookingStatus, int> _counts(Object? o) {
@@ -208,4 +218,153 @@ StaffSchedule staffScheduleFromJson(Map<String, Object?> j) => StaffSchedule(
   staff: staffFromJson(_m(j['staff'])),
   hours: _l(j['hours']).map(WorkingHours.fromJson).toList(),
   timeOff: _l(j['time_off']).map(StaffTimeOff.fromJson).toList(),
+);
+
+// ───────────── الميزات الجديدة ─────────────
+
+class AppNotification {
+  const AppNotification({
+    required this.id,
+    required this.kind,
+    required this.title,
+    required this.body,
+    required this.createdAt,
+    required this.read,
+    this.data = const {},
+  });
+  final String id;
+  final String kind; // waitlist | visit_note | cancelled
+  final String title;
+  final String body;
+  final Map<String, Object?> data;
+  final DateTime createdAt;
+  final bool read;
+}
+
+AppNotification notificationFromJson(Map<String, Object?> j) => AppNotification(
+  id: j['id'] as String,
+  kind: j['kind'] as String,
+  title: j['title'] as String,
+  body: j['body'] as String,
+  data: j['data'] == null ? const {} : _m(j['data']),
+  createdAt: DateTime.parse(j['created_at'] as String).toUtc(),
+  read: (j['read'] as bool?) ?? false,
+);
+
+class WaitlistEntry {
+  const WaitlistEntry({
+    required this.id,
+    required this.staffId,
+    required this.serviceId,
+    required this.date,
+    required this.staffName,
+    required this.serviceName,
+    required this.notified,
+  });
+  final String id;
+  final String staffId;
+  final String serviceId;
+  final LocalDate date;
+  final String staffName;
+  final String serviceName;
+  final bool notified;
+}
+
+WaitlistEntry waitlistFromJson(Map<String, Object?> j) => WaitlistEntry(
+  id: j['id'] as String,
+  staffId: j['staff_id'] as String,
+  serviceId: j['service_id'] as String,
+  date: LocalDate.parse(j['date'] as String),
+  staffName: (j['staff_name'] as String?) ?? '—',
+  serviceName: (j['service_name'] as String?) ?? '—',
+  notified: (j['notified'] as bool?) ?? false,
+);
+
+/// ملاحظات الزيارة (السجل الطبي) — يكتبها الطبيب المخصص، ويقرؤها المراجع فقط.
+class VisitNote {
+  const VisitNote({this.diagnosis, this.prescription, this.advice, this.followUpDays, this.updatedAt});
+  final String? diagnosis;
+  final String? prescription;
+  final String? advice;
+  final int? followUpDays;
+  final DateTime? updatedAt;
+
+  bool get isEmpty => diagnosis == null && prescription == null && advice == null && followUpDays == null;
+
+  Map<String, Object?> toJson() => {
+    'diagnosis': diagnosis,
+    'prescription': prescription,
+    'advice': advice,
+    'followUpDays': followUpDays,
+  };
+}
+
+VisitNote visitNoteFromJson(Map<String, Object?> j) => VisitNote(
+  diagnosis: j['diagnosis'] as String?,
+  prescription: j['prescription'] as String?,
+  advice: j['advice'] as String?,
+  followUpDays: (j['follow_up_days'] as num?)?.toInt(),
+  updatedAt: j['updated_at'] == null ? null : DateTime.parse(j['updated_at'] as String).toUtc(),
+);
+
+class DoctorProfile {
+  const DoctorProfile({
+    required this.staff,
+    required this.patientsCount,
+    required this.hours,
+    required this.reviews,
+    this.bio,
+    this.experienceYears,
+    this.languages,
+    this.education,
+  });
+  final StaffSummary staff;
+  final String? bio;
+  final int? experienceYears;
+  final String? languages;
+  final String? education;
+  final int patientsCount;
+  final List<WorkingHours> hours;
+  final List<Review> reviews;
+}
+
+DoctorProfile doctorProfileFromJson(Map<String, Object?> j) => DoctorProfile(
+  staff: staffFromJson(_m(j['staff'])),
+  bio: j['bio'] as String?,
+  experienceYears: (j['experience_years'] as num?)?.toInt(),
+  languages: j['languages'] as String?,
+  education: j['education'] as String?,
+  patientsCount: (j['patients_count'] as num?)?.toInt() ?? 0,
+  hours: _l(j['hours']).map(WorkingHours.fromJson).toList(),
+  reviews: _l(j['reviews']).map(reviewFromJson).toList(),
+);
+
+class DoctorProfileInput {
+  const DoctorProfileInput({this.bio, this.experienceYears, this.languages, this.education});
+  final String? bio;
+  final int? experienceYears;
+  final String? languages;
+  final String? education;
+
+  Map<String, Object?> toJson() => {
+    'bio': bio,
+    'experienceYears': experienceYears,
+    'languages': languages,
+    'education': education,
+  };
+}
+
+class FamilyMember {
+  const FamilyMember({required this.id, required this.fullName, required this.relation, this.birthYear});
+  final String id;
+  final String fullName;
+  final String relation;
+  final int? birthYear;
+}
+
+FamilyMember familyFromJson(Map<String, Object?> j) => FamilyMember(
+  id: j['id'] as String,
+  fullName: j['full_name'] as String,
+  relation: j['relation'] as String,
+  birthYear: (j['birth_year'] as num?)?.toInt(),
 );

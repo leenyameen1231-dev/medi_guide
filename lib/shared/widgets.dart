@@ -260,7 +260,16 @@ class BookingCard extends StatelessWidget {
                         '${shortDay(d.weekday)} • ${timeRange(b.startsAt, b.endsAt)}',
                       ),
                       if (showStaff) _line(context, Icons.medical_services_outlined, view.staffName),
-                      if (view.customerName != null) _line(context, Icons.person_outline_rounded, view.customerName!),
+                      if (view.customerName != null)
+                        _line(
+                          context,
+                          Icons.person_outline_rounded,
+                          view.patientName == null
+                              ? view.customerName!
+                              : '${view.customerName} — للمريض: ${view.patientName}',
+                        ),
+                      if (view.customerName == null && view.patientName != null)
+                        _line(context, Icons.family_restroom_rounded, 'للمريض: ${view.patientName}'),
                       if (view.customerPhone != null) _line(context, Icons.phone_outlined, view.customerPhone!),
                       _line(context, Icons.payments_outlined, Money(b.priceAtBooking, b.currencyAtBooking).display),
                       if (upcoming)

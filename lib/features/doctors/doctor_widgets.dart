@@ -16,6 +16,7 @@ import '../../shared/widgets.dart';
 import '../auth/session_controller.dart';
 import '../catalog/catalog_view.dart';
 import '../../shared/premium.dart';
+import 'doctor_profile_view.dart';
 import 'favorites_controller.dart';
 import 'location_controller.dart';
 
@@ -68,7 +69,7 @@ class DoctorCard extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => showDoctorSheet(staff),
+        onTap: () => openDoctorProfile(staff),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(

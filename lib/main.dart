@@ -5,11 +5,13 @@ import 'package:get/get.dart';
 import 'app/di.dart';
 import 'app/routes.dart';
 import 'app/theme.dart';
+import 'core/local_notifications.dart';
 import 'data/remote/server_config.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerDependencies(config: await ServerConfig.load());
+  await LocalNotifications.init();
   runApp(const MawidiApp());
 }
 

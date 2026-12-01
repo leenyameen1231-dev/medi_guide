@@ -122,31 +122,17 @@ class AppLogo extends StatelessWidget {
   final bool onPrimary;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      padding: EdgeInsets.all(size * 0.04),
-      decoration: BoxDecoration(
-        gradient: AppColors.goldGradient,
-        borderRadius: BorderRadius.circular(size * 0.32),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.gold.withValues(alpha: 0.35),
-            blurRadius: size * 0.4,
-            offset: Offset(0, size * 0.1),
-          ),
-        ],
-      ),
-      child: Container(
-        decoration: BoxDecoration(gradient: AppColors.heroGradient, borderRadius: BorderRadius.circular(size * 0.29)),
-        child: ShaderMask(
-          shaderCallback: (r) => AppColors.goldGradient.createShader(r),
-          child: Icon(Icons.medical_services_rounded, size: size * 0.52, color: Colors.white),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(size * 0.22),
+      boxShadow: [
+        BoxShadow(color: AppColors.gold.withValues(alpha: 0.3), blurRadius: size * 0.35, offset: Offset(0, size * 0.08)),
+      ],
+    ),
+    child: Image.asset('assets/icon/icon_rounded.png', width: size, height: size, filterQuality: FilterQuality.high),
+  );
 }
 
 /// يظهر بعد ثوانٍ إن تأخر السيرفر (السيرفر المجاني ينام ويستيقظ عند أول طلب).

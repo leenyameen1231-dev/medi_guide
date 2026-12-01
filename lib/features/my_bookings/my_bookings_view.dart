@@ -6,6 +6,7 @@ import '../../data/models/views.dart';
 import '../../shared/premium.dart';
 import '../../shared/widgets.dart';
 import '../catalog/catalog_view.dart';
+import '../visit_notes/visit_notes.dart';
 import 'my_bookings_controller.dart';
 
 class MyBookingsView extends GetView<MyBookingsController> {
@@ -131,6 +132,17 @@ class MyBookingsView extends GetView<MyBookingsController> {
               controller.load();
             }
           },
+        ),
+      );
+    }
+    if (v.hasNote) {
+      actions.insert(
+        0,
+        FilledButton.tonalIcon(
+          style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
+          onPressed: () => showVisitNoteSheet(v),
+          icon: const Icon(Icons.description_rounded, size: 18),
+          label: const Text('ملاحظات الطبيب'),
         ),
       );
     }

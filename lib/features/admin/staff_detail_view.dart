@@ -9,6 +9,8 @@ import '../../core/specialties.dart';
 import '../../data/models/views.dart';
 import '../../data/models/models.dart';
 import '../../shared/widgets.dart';
+import '../../data/repositories.dart';
+import '../doctors/doctor_profile_view.dart';
 import 'staff_detail_controller.dart';
 
 class StaffDetailView extends GetView<StaffDetailController> {
@@ -26,10 +28,29 @@ class StaffDetailView extends GetView<StaffDetailController> {
           Obx(() {
             final st = controller.state.value.data?.schedule.staff;
             if (st == null) return const SizedBox.shrink();
-            return IconButton(
-              tooltip: 'تعديل البيانات',
-              icon: const Icon(Icons.edit_rounded),
-              onPressed: () => _editInfo(st),
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: 'الملف التعريفي (نبذة، خبرة، شهادات)',
+                  icon: const Icon(Icons.badge_rounded),
+                  onPressed: () async {
+                    DoctorProfile? current;
+                    try {
+                      current = await Get.find<CatalogRepository>().doctorProfile(st.id);
+                    } catch (_) {}
+                    await showDoctorProfileEditor(
+                      current: current,
+                      onSave: (input) => Get.find<AdminRepository>().updateDoctorProfile(st.id, input),
+                    );
+                  },
+                ),
+                IconButton(
+                  tooltip: 'تعديل البيانات',
+                  icon: const Icon(Icons.edit_rounded),
+                  onPressed: () => _editInfo(st),
+                ),
+              ],
             );
           }),
         ],
