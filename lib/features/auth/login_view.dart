@@ -237,9 +237,10 @@ Future<void> showServerSettings() async {
                 decoration: const InputDecoration(labelText: 'عنوان السيرفر', hintText: 'http://192.168.1.10:8787'),
               ),
               const SizedBox(height: 6),
-              const Text(
-                'الكمبيوتر نفسه: http://localhost:8787 — محاكي أندرويد: http://10.0.2.2:8787 — موبايل على نفس الواي فاي: عنوان IP للكمبيوتر.',
-                style: TextStyle(fontSize: 11.5),
+              Text(
+                'اتركه فارغاً لاستخدام السيرفر الافتراضي:\n${ServerConfig.defaultUrl}',
+                textDirection: TextDirection.rtl,
+                style: const TextStyle(fontSize: 11.5),
               ),
             ],
           ),

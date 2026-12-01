@@ -43,9 +43,10 @@ class RemoteDataSource implements DataSource {
       final req = http.Request(method, uri)..headers.addAll(headers);
       if (body != null) req.body = jsonEncode(body);
       res = await http.Response.fromStream(await _http.send(req).timeout(_timeout)).timeout(_timeout);
-    } catch (_) {
+    } catch (e) {
       // إذا ضاع رد عملية كتابة لا نفترض فشلها (FR-25): الـ Repository يتحقق قبل التكرار.
-      throw DataException(unknownOnNetworkError ? ErrorCode.responseUnknown : ErrorCode.network);
+      if (unknownOnNetworkError) throw DataException(ErrorCode.responseUnknown);
+      throw DataException(ErrorCode.network, networkErrorText(e, uri.host));
     }
     Object? json;
     try {
@@ -375,4 +376,26 @@ class RemoteDataSource implements DataSource {
 
   @override
   Future<void> adminDeleteTimeOff(String id) async => _call('DELETE', '/api/admin/timeoff/${Uri.encodeComponent(id)}');
+}
+
+/// رسالة تشرح سبب فشل الاتصال، مع الرمز التقني لتسهيل حل المشكلة.
+String networkErrorText(Object e, String host) {
+  final s = e.toString();
+  final lower = s.toLowerCase();
+  final String hint;
+  if (e is TimeoutException || lower.contains('timeout')) {
+    hint = 'السيرفر تأخر بالرد. إن كان نائماً فقد يحتاج دقيقة، أعد المحاولة.';
+  } else if (lower.contains('host lookup') || lower.contains('no address') || lower.contains('nodename')) {
+    hint =
+        'لم يتمكن الجهاز من إيجاد عنوان السيرفر ($host). غالباً شبكتك تحجبه: '
+        'فعّل «DNS خاص» من إعدادات الموبايل (dns.google) أو استخدم VPN ثم أعد المحاولة.';
+  } else if (lower.contains('handshake') || lower.contains('certificate')) {
+    hint = 'فشل الاتصال الآمن مع السيرفر (شهادة). تأكد من تاريخ ووقت الموبايل أو جرّب شبكة أخرى.';
+  } else if (lower.contains('connection refused') || lower.contains('connection reset') || lower.contains('network is unreachable')) {
+    hint = 'تم رفض الاتصال أو قطعه. تأكد من الإنترنت وجرّب شبكة أخرى.';
+  } else {
+    hint = 'تعذر الاتصال بالسيرفر. تأكد من الإنترنت وحاول مجدداً.';
+  }
+  final tech = s.length > 120 ? '${s.substring(0, 120)}…' : s;
+  return '$hint\n($tech)';
 }

@@ -31,19 +31,42 @@ class ServerConfig {
   /// للاختبارات: إعداد في الذاكرة دون تخزين.
   factory ServerConfig.memory({String? url, BackendMode mode = BackendMode.local}) => ServerConfig._(url, mode, null);
 
+  static const _buildKey = 'mawidi.url_build.v1';
+
   static Future<ServerConfig> load() async {
     try {
-      final url = await _prefs.getString(_urlKey);
+      String? url = await _prefs.getString(_urlKey);
+      // نسخة جديدة بعنوان مدمج مختلف: ننسى العنوان المحفوظ من النسخة القديمة.
+      final builtFor = await _prefs.getString(_buildKey);
+      if (builtFor != _builtIn) {
+        url = null;
+        await _prefs.remove(_urlKey);
+        await _prefs.setString(_buildKey, _builtIn);
+      }
       final mode = await _prefs.getString(_modeKey);
       final token = await _prefs.getString(_tokenKey);
-      return ServerConfig._(url, mode == 'local' ? BackendMode.local : BackendMode.server, token);
+      return ServerConfig._(
+        url == null ? null : normalizeUrl(url),
+        mode == 'local' ? BackendMode.local : BackendMode.server,
+        token,
+      );
     } catch (_) {
       return ServerConfig._(null, BackendMode.server, null);
     }
   }
 
+  /// يقبل «mawidi.onrender.com» أو «https://…/» ويعيد عنواناً صالحاً.
+  static String normalizeUrl(String raw) {
+    var u = raw.trim().replaceAll(RegExp(r'\s'), '').replaceAll(RegExp(r'/+$'), '');
+    if (u.isNotEmpty && !RegExp(r'^https?://', caseSensitive: false).hasMatch(u)) {
+      final local = RegExp(r'^(localhost|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.)').hasMatch(u);
+      u = '${local ? 'http' : 'https'}://$u';
+    }
+    return u;
+  }
+
   Future<void> setUrl(String url) async {
-    final clean = url.trim().replaceAll(RegExp(r'/+$'), '');
+    final clean = normalizeUrl(url);
     _url = clean.isEmpty ? null : clean;
     try {
       _url == null ? await _prefs.remove(_urlKey) : await _prefs.setString(_urlKey, _url!);
