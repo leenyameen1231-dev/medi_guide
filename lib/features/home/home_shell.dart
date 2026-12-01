@@ -52,7 +52,7 @@ class _HomeShellState extends State<HomeShell> {
 
   List<_Tab> _tabs(Role? role) => switch (role) {
     null => const [
-      _Tab('الخدمات', Icons.local_hospital_outlined, Icons.local_hospital_rounded, 'موعدي', CatalogView()),
+      _Tab('الخدمات', Icons.local_hospital_outlined, Icons.local_hospital_rounded, 'Med Guide', CatalogView()),
       _Tab(
         'الأعراض',
         Icons.health_and_safety_outlined,
@@ -63,7 +63,7 @@ class _HomeShellState extends State<HomeShell> {
       _Tab('حسابي', Icons.person_outline_rounded, Icons.person_rounded, 'حسابي', ProfileView()),
     ],
     Role.customer => const [
-      _Tab('الرئيسية', Icons.home_outlined, Icons.home_rounded, 'موعدي', CatalogView()),
+      _Tab('الرئيسية', Icons.home_outlined, Icons.home_rounded, 'Med Guide', CatalogView()),
       _Tab(
         'الأعراض',
         Icons.health_and_safety_outlined,

@@ -62,7 +62,7 @@ class AccountPickerView extends StatelessWidget {
                     const Center(child: AppLogo(size: 68)),
                     const SizedBox(height: 14),
                     Text(
-                      'أهلاً بك في موعدي',
+                      'أهلاً بك في Med Guide',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900),
                     ),

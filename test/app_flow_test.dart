@@ -52,7 +52,7 @@ void main() {
   testWidgets('AC-DEMO-01/04 + AC-BOOK-01: زائر ← اختيار مراجع ← حجز ← يظهر في مواعيدي', (t) async {
     await t.runAsync(() async {
       await boot(t);
-      expect(find.text('أهلاً بك في موعدي'), findsOneWidget);
+      expect(find.text('أهلاً بك في Med Guide'), findsOneWidget);
 
       // الزائر يتصفح الكتالوج ولا يحجز
       await tapText(t, 'تصفح كزائر دون تسجيل');

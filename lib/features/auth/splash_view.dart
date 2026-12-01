@@ -36,9 +36,15 @@ class _SplashViewState extends State<SplashView> {
                 const AppLogo(size: 88, onPrimary: true),
                 const SizedBox(height: 18),
                 const Text(
-                  'موعدي',
-                  style: TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w900),
+                  'Med Guide',
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w800, letterSpacing: 0.5),
                 ),
+                const Text(
+                  'دليلك الطبي',
+                  style: TextStyle(color: AppColors.goldLight, fontSize: 18, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
                 const Text('احجز موعدك مع طبيبك بسهولة', style: TextStyle(color: Colors.white70)),
                 const SizedBox(height: 32),
                 if (err == null)

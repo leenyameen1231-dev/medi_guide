@@ -162,7 +162,9 @@ class ProfileView extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'موعدي — نسخة تجريبية محلية 1.0\nلا اتصال بالإنترنت ولا خادم. كل البيانات على هذا الجهاز.\nالأوقات بتوقيت دمشق (Asia/Damascus).',
+            'Med Guide — دليلك الطبي • الإصدار 1.0\n'
+            '${s.usesRealAccounts ? 'متصل بالسيرفر: حجوزاتك تظهر على كل أجهزتك.' : 'وضع تجريبي: البيانات على هذا الجهاز فقط.'}\n'
+            'الأوقات بتوقيت دمشق (Asia/Damascus).',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant, height: 1.6),
           ),

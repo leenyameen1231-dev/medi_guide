@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/models/models.dart';
 
-/// هوية «موعدي» الفاخرة: كحلي عميق مع ذهبي هادئ وخلفية عاجية.
+/// هوية «Med Guide» الفاخرة: كحلي عميق مع ذهبي هادئ وخلفية عاجية.
 class AppColors {
   static const navy = Color(0xFF0B1F3A);
   static const navyMid = Color(0xFF163A63);

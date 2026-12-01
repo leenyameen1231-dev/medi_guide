@@ -91,8 +91,13 @@ class _OnboardingViewState extends State<OnboardingView> {
               const AppLogo(size: 64),
               const SizedBox(height: 10),
               const Text(
-                'موعدي',
-                style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800),
+                'Med Guide',
+                textDirection: TextDirection.ltr,
+                style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: 0.5),
+              ),
+              const Text(
+                'دليلك الطبي',
+                style: TextStyle(color: AppColors.goldLight, fontSize: 16, fontWeight: FontWeight.w700),
               ),
               Expanded(
                 child: PageView.builder(
