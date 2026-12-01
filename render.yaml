@@ -1,0 +1,24 @@
+# نشر سيرفر موعدي على Render (الخطة المجانية).
+# Render ← New ← Blueprint ← اختر هذا المستودع، ثم أدخل قيم المتغيرات السرية.
+services:
+  - type: web
+    name: mawidi
+    runtime: node
+    plan: free
+    rootDir: ai-server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APK_PATH
+        value: public/mawidi.apk
+      # قاعدة بيانات Turso (مجانية ودائمة): libsql://<name>-<org>.turso.io
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_AUTH_TOKEN
+        sync: false
+      # اختياري: لتفعيل تحليل الأعراض الحقيقي
+      - key: ANTHROPIC_API_KEY
+        sync: false
