@@ -48,3 +48,10 @@ app.*.map.json
 android/build/
 android/.gradle/
 android/app/.cxx/
+
+# Python (من المستودع الأصلي — دون قاعدة lib/ التي تتعارض مع Flutter)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
