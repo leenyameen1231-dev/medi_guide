@@ -194,7 +194,11 @@ const minute = (hhmm: string) => {
 };
 
 /** حسابات البداية. كلمات السر الافتراضية للتجربة فقط — غيّرها قبل الإطلاق. */
-export const SEED_PASSWORDS = { admin: "admin123", doctor: "doctor123", customer: "123456" };
+export const SEED_PASSWORDS = {
+  admin: process.env.ADMIN_PASSWORD || "admin123",
+  doctor: process.env.DOCTOR_PASSWORD || "doctor123",
+  customer: process.env.DEMO_CUSTOMER_PASSWORD || "123456",
+};
 
 async function seed(db: Db) {
   const now = Date.now();
