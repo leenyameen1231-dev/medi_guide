@@ -15,6 +15,13 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+// NDK 28 غير مكتمل على جهاز البناء هذا: نوحّد كل المكتبات على NDK 25.2 المثبت.
+// على جهاز سليم يمكن حذف هذا الجزء.
+subprojects {
+    afterEvaluate {
+        extensions.findByType(com.android.build.gradle.LibraryExtension::class.java)?.ndkVersion = "25.2.9519653"
+    }
+}
 subprojects {
     project.evaluationDependsOn(":app")
 }
