@@ -48,6 +48,21 @@
 
 ---
 
+## 📐 المخططات
+
+### مخطط الكيانات والعلاقات (ERD)
+![ERD](docs/diagrams/erd.png)
+
+### حالات الاستخدام — الزائر والمريض
+![Use Case — Patient](docs/diagrams/use_case_patient.png)
+
+### حالات الاستخدام — الطبيب والمدير
+![Use Case — Staff](docs/diagrams/use_case_staff.png)
+
+شرح الجداول وحالات الاستخدام: [docs/diagrams/README.md](docs/diagrams/README.md)
+
+---
+
 ## 📅 حالة المشروع
 
 🚧 **قيد التطوير** — مشروع تخرج 2026
