@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="840" viewBox="0 0 1560 840">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#C9A24D" stroke-width="1.8"/></marker><marker id="tri" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="18" markerHeight="18" orient="auto"><path d="M1,1 L15,8 L1,15 Z" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="1.6"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="330" y="40" width="900" height="760" rx="18" fill="#FBFAF6" stroke="#0B1F3A" stroke-width="2.5"/>
+<text x="780.0" y="74" font-size="20" font-weight="800" fill="#0B1F3A" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">نظام Med Guide — الطبيب والمدير</text>
+<line x1="140" y1="382" x2="630" y2="120" stroke="#33506F" stroke-width="1.8"/>
+<line x1="1400" y1="312" x2="930" y2="120" stroke="#33506F" stroke-width="1.8"/>
+<line x1="140" y1="382" x2="410" y2="290" stroke="#33506F" stroke-width="1.8"/>
+<line x1="140" y1="382" x2="410" y2="370" stroke="#33506F" stroke-width="1.8"/>
+<line x1="140" y1="382" x2="410" y2="450" stroke="#33506F" stroke-width="1.8"/>
+<line x1="140" y1="382" x2="410" y2="530" stroke="#33506F" stroke-width="1.8"/>
+<line x1="140" y1="382" x2="410" y2="610" stroke="#33506F" stroke-width="1.8"/>
+<line x1="1400" y1="312" x2="1150" y2="290" stroke="#33506F" stroke-width="1.8"/>
+<line x1="1400" y1="312" x2="1150" y2="370" stroke="#33506F" stroke-width="1.8"/>
+<line x1="1400" y1="312" x2="1150" y2="450" stroke="#33506F" stroke-width="1.8"/>
+<line x1="1400" y1="312" x2="1150" y2="530" stroke="#33506F" stroke-width="1.8"/>
+<line x1="1400" y1="312" x2="1150" y2="610" stroke="#33506F" stroke-width="1.8"/>
+<line x1="1400" y1="312" x2="1150" y2="690" stroke="#33506F" stroke-width="1.8"/>
+<ellipse cx="780" cy="120" rx="150" ry="28" fill="#F3E7C6" stroke="#163A63" stroke-width="2"/><text x="780" y="126" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">تسجيل الدخول</text>
+<ellipse cx="560" cy="290" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="560" y="296" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">عرض جدول مواعيدي</text>
+<ellipse cx="560" cy="370" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="560" y="376" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">إكمال الموعد</text>
+<ellipse cx="560" cy="450" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="560" y="456" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">كتابة ملاحظات الزيارة</text>
+<ellipse cx="560" cy="530" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="560" y="536" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">تعديل ملفي التعريفي</text>
+<ellipse cx="560" cy="610" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="560" y="616" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">استلام التنبيهات</text>
+<ellipse cx="1000" cy="290" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="1000" y="296" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">عرض لوحة الإحصاءات</text>
+<ellipse cx="1000" cy="370" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="1000" y="376" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">إدارة الخدمات والأسعار</text>
+<ellipse cx="1000" cy="450" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="1000" y="456" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">إدارة الأطباء وملفاتهم</text>
+<ellipse cx="1000" cy="530" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="1000" y="536" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">إدارة الدوام والإجازات</text>
+<ellipse cx="1000" cy="610" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="1000" y="616" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">إدارة كل الحجوزات</text>
+<ellipse cx="1000" cy="690" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="1000" y="696" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">إكمال الموعد نيابة عن الطبيب</text>
+<ellipse cx="560" cy="700" rx="150" ry="28" fill="#FFFFFF" stroke="#163A63" stroke-width="2"/><text x="560" y="706" font-size="15.5" font-weight="700" fill="#14202F" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">إلغاء إداري بسبب إلزامي</text>
+<line x1="661" y1="679" x2="899" y2="631" stroke="#C9A24D" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#open)"/><rect x="738" y="641" width="84" height="22" rx="6" fill="#FFFFFF"/><text x="780" y="658" font-size="13" font-weight="700" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace">«extend»</text>
+<g stroke="#0B1F3A" stroke-width="3" fill="none" stroke-linecap="round">
+<circle cx="140" cy="352" r="16" fill="#FFFFFF"/>
+<line x1="140" y1="368" x2="140" y2="408"/>
+<line x1="114" y1="382" x2="166" y2="382"/>
+<line x1="140" y1="408" x2="120" y2="442"/>
+<line x1="140" y1="408" x2="160" y2="442"/>
+</g>
+<text x="140" y="470" font-size="18" font-weight="800" fill="#0B1F3A" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">الطبيب</text>
+<g stroke="#0B1F3A" stroke-width="3" fill="none" stroke-linecap="round">
+<circle cx="1400" cy="282" r="16" fill="#FFFFFF"/>
+<line x1="1400" y1="298" x2="1400" y2="338"/>
+<line x1="1374" y1="312" x2="1426" y2="312"/>
+<line x1="1400" y1="338" x2="1380" y2="372"/>
+<line x1="1400" y1="338" x2="1420" y2="372"/>
+</g>
+<text x="1400" y="400" font-size="18" font-weight="800" fill="#0B1F3A" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">المدير</text>
+<text x="1400" y="422" font-size="13" fill="#5E6673" text-anchor="middle" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">إدارة المركز</text>
+</svg>

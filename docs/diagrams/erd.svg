@@ -1,0 +1,390 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="1120" viewBox="0 0 1750 1120">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<path d="M290,112 L330,112 L330,320 L360,320" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M290,112 L330,112 L330,320 L360,320" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="306" y="129" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<text x="344" y="313" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<circle cx="290" cy="112" r="3.5" fill="#33506F"/>
+<circle cx="360" cy="320" r="3.5" fill="#33506F"/>
+<path d="M290,316 L310,316 L310,370 L360,370" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M290,316 L310,316 L310,370 L360,370" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="306" y="333" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<text x="344" y="363" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<circle cx="290" cy="316" r="3.5" fill="#33506F"/>
+<circle cx="360" cy="370" r="3.5" fill="#33506F"/>
+<path d="M290,527 L320,527 L320,430 L360,430" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M290,527 L320,527 L320,430 L360,430" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="306" y="544" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<text x="344" y="423" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<circle cx="290" cy="527" r="3.5" fill="#33506F"/>
+<circle cx="360" cy="430" r="3.5" fill="#33506F"/>
+<path d="M495,253 L495,290" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M495,253 L495,290" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="483" y="274" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<text x="507" y="279" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<circle cx="495" cy="253" r="3.5" fill="#33506F"/>
+<circle cx="495" cy="290" r="3.5" fill="#33506F"/>
+<path d="M630,407 L705,407" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M630,407 L705,407" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="646" y="424" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<text x="689" y="400" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<circle cx="630" cy="407" r="3.5" fill="#33506F"/>
+<circle cx="705" cy="407" r="3.5" fill="#33506F"/>
+<path d="M155,660 L155,700 L680,700 L680,660 L705,660" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M155,660 L155,700 L680,700 L680,660 L705,660" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="143" y="681" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">0..1</text>
+<text x="689" y="653" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<circle cx="155" cy="660" r="3.5" fill="#33506F"/>
+<circle cx="705" cy="660" r="3.5" fill="#33506F"/>
+<path d="M630,125 L720,125" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M630,125 L720,125" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="646" y="142" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<text x="704" y="118" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<circle cx="630" cy="125" r="3.5" fill="#33506F"/>
+<circle cx="720" cy="125" r="3.5" fill="#33506F"/>
+<path d="M855,230 L855,290" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M855,230 L855,290" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="843" y="251" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<text x="867" y="279" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<circle cx="855" cy="230" r="3.5" fill="#33506F"/>
+<circle cx="855" cy="290" r="3.5" fill="#33506F"/>
+<path d="M990,126 L1090,126" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M990,126 L1090,126" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="1006" y="142" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<text x="1074" y="118" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<circle cx="990" cy="126" r="3.5" fill="#33506F"/>
+<circle cx="1090" cy="126" r="3.5" fill="#33506F"/>
+<path d="M1240,168 L1225,290" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M1240,168 L1225,290" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="1226" y="187" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<text x="1239" y="281" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<circle cx="1240" cy="168" r="3.5" fill="#33506F"/>
+<circle cx="1225" cy="290" r="3.5" fill="#33506F"/>
+<path d="M1090,417 L1005,417" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M1090,417 L1005,417" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="1074" y="410" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<text x="1021" y="434" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<circle cx="1090" cy="417" r="3.5" fill="#33506F"/>
+<circle cx="1005" cy="417" r="3.5" fill="#33506F"/>
+<path d="M1360,408 L1460,408" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M1360,408 L1460,408" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="1376" y="425" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<text x="1444" y="401" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<circle cx="1360" cy="408" r="3.5" fill="#33506F"/>
+<circle cx="1460" cy="408" r="3.5" fill="#33506F"/>
+<path d="M1360,530 L1460,530" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M1360,530 L1460,530" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="1376" y="547" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<text x="1444" y="523" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<circle cx="1360" cy="530" r="3.5" fill="#33506F"/>
+<circle cx="1460" cy="530" r="3.5" fill="#33506F"/>
+<path d="M495,40 L495,18 L1420,18 L1420,350 L1360,350" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M495,40 L495,18 L1420,18 L1420,350 L1360,350" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="507" y="29" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">N</text>
+<text x="1376" y="367" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<circle cx="495" cy="40" r="3.5" fill="#33506F"/>
+<circle cx="1360" cy="350" r="3.5" fill="#33506F"/>
+<path d="M441,503 L441,1080 L1225,1080 L1225,572" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M441,503 L441,1080 L1225,1080 L1225,572" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="429" y="524" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<text x="1213" y="593" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">0..1</text>
+<circle cx="441" cy="503" r="3.5" fill="#33506F"/>
+<circle cx="1225" cy="572" r="3.5" fill="#33506F"/>
+<path d="M695,733 L695,760" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M695,733 L695,760" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="683" y="754" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<text x="707" y="749" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">0..1</text>
+<circle cx="695" cy="733" r="3.5" fill="#33506F"/>
+<circle cx="695" cy="760" r="3.5" fill="#33506F"/>
+<path d="M990,733 L990,760" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<path d="M990,733 L990,760" fill="none" stroke="#33506F" stroke-width="2"/>
+<text x="978" y="754" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">1</text>
+<text x="1002" y="749" font-size="15" font-weight="800" fill="#C9A24D" text-anchor="middle" font-family="Consolas, monospace" unicode-bidi="plaintext">0..1</text>
+<circle cx="990" cy="733" r="3.5" fill="#33506F"/>
+<circle cx="990" cy="760" r="3.5" fill="#33506F"/>
+<rect x="360" y="290" width="270" height="213" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M360,334 L360,300 Q360,290 370,290 L620,290 Q630,290 630,300 L630,334 Z" fill="#0B1F3A"/>
+<text x="372" y="318" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">profiles</text>
+<text x="618" y="318" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">المستخدمون</text>
+<text x="372" y="352" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="618" y="352" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="361" y="359" width="268" height="23" fill="#F6F3EC"/>
+<text x="372" y="375" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">full_name</text>
+<text x="618" y="375" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="372" y="398" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">role</text>
+<text x="618" y="398" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">customer|staff|admin</text>
+<rect x="361" y="405" width="268" height="23" fill="#F6F3EC"/>
+<text x="372" y="421" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">phone</text>
+<text x="618" y="421" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">UQ TEXT</text>
+<text x="372" y="444" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">email</text>
+<text x="618" y="444" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="361" y="451" width="268" height="23" fill="#F6F3EC"/>
+<text x="372" y="467" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">password_hash</text>
+<text x="618" y="467" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="372" y="490" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">created_at</text>
+<text x="618" y="490" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="20" y="40" width="270" height="144" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M20,84 L20,50 Q20,40 30,40 L280,40 Q290,40 290,50 L290,84 Z" fill="#0B1F3A"/>
+<text x="32" y="68" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">sessions</text>
+<text x="278" y="68" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">جلسات الدخول</text>
+<text x="32" y="102" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">token</text>
+<text x="278" y="102" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="21" y="109" width="268" height="23" fill="#F6F3EC"/>
+<text x="32" y="125" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">profile_id</text>
+<text x="278" y="125" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="32" y="148" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">created_at</text>
+<text x="278" y="148" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="21" y="155" width="268" height="23" fill="#F6F3EC"/>
+<text x="32" y="171" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">expires_at</text>
+<text x="278" y="171" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="20" y="210" width="270" height="236" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M20,254 L20,220 Q20,210 30,210 L280,210 Q290,210 290,220 L290,254 Z" fill="#0B1F3A"/>
+<text x="32" y="238" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">notifications</text>
+<text x="278" y="238" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">التنبيهات</text>
+<text x="32" y="272" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="278" y="272" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="21" y="279" width="268" height="23" fill="#F6F3EC"/>
+<text x="32" y="295" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">profile_id</text>
+<text x="278" y="295" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="32" y="318" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">kind</text>
+<text x="278" y="318" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="21" y="325" width="268" height="23" fill="#F6F3EC"/>
+<text x="32" y="341" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">title</text>
+<text x="278" y="341" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="32" y="364" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">body</text>
+<text x="278" y="364" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="21" y="371" width="268" height="23" fill="#F6F3EC"/>
+<text x="32" y="387" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">data_json</text>
+<text x="278" y="387" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="32" y="410" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">created_at</text>
+<text x="278" y="410" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="21" y="417" width="268" height="23" fill="#F6F3EC"/>
+<text x="32" y="433" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">read_at</text>
+<text x="278" y="433" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="20" y="470" width="270" height="190" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M20,514 L20,480 Q20,470 30,470 L280,470 Q290,470 290,480 L290,514 Z" fill="#0B1F3A"/>
+<text x="32" y="498" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">dependents</text>
+<text x="278" y="498" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">أفراد العائلة</text>
+<text x="32" y="532" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="278" y="532" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="21" y="539" width="268" height="23" fill="#F6F3EC"/>
+<text x="32" y="555" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">owner_id</text>
+<text x="278" y="555" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="32" y="578" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">full_name</text>
+<text x="278" y="578" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="21" y="585" width="268" height="23" fill="#F6F3EC"/>
+<text x="32" y="601" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">relation</text>
+<text x="278" y="601" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="32" y="624" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">birth_year</text>
+<text x="278" y="624" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="21" y="631" width="268" height="23" fill="#F6F3EC"/>
+<text x="32" y="647" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">created_at</text>
+<text x="278" y="647" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="360" y="40" width="270" height="213" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M360,84 L360,50 Q360,40 370,40 L620,40 Q630,40 630,50 L630,84 Z" fill="#0B1F3A"/>
+<text x="372" y="68" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">waitlist</text>
+<text x="618" y="68" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">قائمة الانتظار</text>
+<text x="372" y="102" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="618" y="102" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="361" y="109" width="268" height="23" fill="#F6F3EC"/>
+<text x="372" y="125" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">customer_id</text>
+<text x="618" y="125" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="372" y="148" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">staff_id</text>
+<text x="618" y="148" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<rect x="361" y="155" width="268" height="23" fill="#F6F3EC"/>
+<text x="372" y="171" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">service_id</text>
+<text x="618" y="171" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="372" y="194" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">date</text>
+<text x="618" y="194" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="361" y="201" width="268" height="23" fill="#F6F3EC"/>
+<text x="372" y="217" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">created_at</text>
+<text x="618" y="217" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<text x="372" y="240" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">notified_at</text>
+<text x="618" y="240" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="720" y="40" width="270" height="190" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M720,84 L720,50 Q720,40 730,40 L980,40 Q990,40 990,50 L990,84 Z" fill="#0B1F3A"/>
+<text x="732" y="68" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">services</text>
+<text x="978" y="68" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">الخدمات</text>
+<text x="732" y="102" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="978" y="102" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="721" y="109" width="268" height="23" fill="#F6F3EC"/>
+<text x="732" y="125" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">name</text>
+<text x="978" y="125" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="732" y="148" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">description</text>
+<text x="978" y="148" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="721" y="155" width="268" height="23" fill="#F6F3EC"/>
+<text x="732" y="171" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">price_minor</text>
+<text x="978" y="171" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<text x="732" y="194" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">currency_code</text>
+<text x="978" y="194" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="721" y="201" width="268" height="23" fill="#F6F3EC"/>
+<text x="732" y="217" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">is_active</text>
+<text x="978" y="217" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="1090" y="70" width="300" height="98" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M1090,114 L1090,80 Q1090,70 1100,70 L1380,70 Q1390,70 1390,80 L1390,114 Z" fill="#0B1F3A"/>
+<text x="1102" y="98" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">staff_services</text>
+<text x="1378" y="98" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">طبيب ↔ خدمة</text>
+<text x="1102" y="132" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">staff_id</text>
+<text x="1378" y="132" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK,FK TEXT</text>
+<rect x="1091" y="139" width="298" height="23" fill="#F6F3EC"/>
+<text x="1102" y="155" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">service_id</text>
+<text x="1378" y="155" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK,FK TEXT</text>
+<rect x="705" y="290" width="300" height="443" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M705,334 L705,300 Q705,290 715,290 L995,290 Q1005,290 1005,300 L1005,334 Z" fill="#0B1F3A"/>
+<text x="717" y="318" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">bookings</text>
+<text x="993" y="318" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">الحجوزات</text>
+<text x="717" y="352" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="993" y="352" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="706" y="359" width="298" height="23" fill="#F6F3EC"/>
+<text x="717" y="375" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">customer_id</text>
+<text x="993" y="375" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="717" y="398" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">staff_id</text>
+<text x="993" y="398" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<rect x="706" y="405" width="298" height="23" fill="#F6F3EC"/>
+<text x="717" y="421" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">service_id</text>
+<text x="993" y="421" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="717" y="444" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">dependent_id</text>
+<text x="993" y="444" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<rect x="706" y="451" width="298" height="23" fill="#F6F3EC"/>
+<text x="717" y="467" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">patient_name</text>
+<text x="993" y="467" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="717" y="490" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">starts_at</text>
+<text x="993" y="490" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="706" y="497" width="298" height="23" fill="#F6F3EC"/>
+<text x="717" y="513" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">ends_at</text>
+<text x="993" y="513" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<text x="717" y="536" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">status</text>
+<text x="993" y="536" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">confirmed|cancelled|completed</text>
+<rect x="706" y="543" width="298" height="23" fill="#F6F3EC"/>
+<text x="717" y="559" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">price_at_booking</text>
+<text x="993" y="559" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<text x="717" y="582" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">currency_at_booking</text>
+<text x="993" y="582" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="706" y="589" width="298" height="23" fill="#F6F3EC"/>
+<text x="717" y="605" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">created_at</text>
+<text x="993" y="605" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<text x="717" y="628" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">cancelled_by</text>
+<text x="993" y="628" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<rect x="706" y="635" width="298" height="23" fill="#F6F3EC"/>
+<text x="717" y="651" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">cancelled_at</text>
+<text x="993" y="651" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<text x="717" y="674" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">cancellation_reason</text>
+<text x="993" y="674" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="706" y="681" width="298" height="23" fill="#F6F3EC"/>
+<text x="717" y="697" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">completed_by</text>
+<text x="993" y="697" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="717" y="720" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">completed_at</text>
+<text x="993" y="720" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="1090" y="290" width="270" height="282" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M1090,334 L1090,300 Q1090,290 1100,290 L1350,290 Q1360,290 1360,300 L1360,334 Z" fill="#0B1F3A"/>
+<text x="1102" y="318" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">staff</text>
+<text x="1348" y="318" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">الأطباء</text>
+<text x="1102" y="352" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="1348" y="352" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="1091" y="359" width="268" height="23" fill="#F6F3EC"/>
+<text x="1102" y="375" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">user_id</text>
+<text x="1348" y="375" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK,UQ TEXT</text>
+<text x="1102" y="398" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">is_active</text>
+<text x="1348" y="398" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="1091" y="405" width="268" height="23" fill="#F6F3EC"/>
+<text x="1102" y="421" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">title</text>
+<text x="1348" y="421" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="1102" y="444" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">specialty</text>
+<text x="1348" y="444" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="1091" y="451" width="268" height="23" fill="#F6F3EC"/>
+<text x="1102" y="467" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">clinic_json</text>
+<text x="1348" y="467" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="1102" y="490" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">bio</text>
+<text x="1348" y="490" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="1091" y="497" width="268" height="23" fill="#F6F3EC"/>
+<text x="1102" y="513" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">experience_years</text>
+<text x="1348" y="513" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<text x="1102" y="536" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">languages</text>
+<text x="1348" y="536" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="1091" y="543" width="268" height="23" fill="#F6F3EC"/>
+<text x="1102" y="559" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">education</text>
+<text x="1348" y="559" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="1460" y="290" width="270" height="167" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M1460,334 L1460,300 Q1460,290 1470,290 L1720,290 Q1730,290 1730,300 L1730,334 Z" fill="#0B1F3A"/>
+<text x="1472" y="318" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">working_hours</text>
+<text x="1718" y="318" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">أوقات الدوام</text>
+<text x="1472" y="352" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="1718" y="352" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="1461" y="359" width="268" height="23" fill="#F6F3EC"/>
+<text x="1472" y="375" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">staff_id</text>
+<text x="1718" y="375" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="1472" y="398" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">weekday</text>
+<text x="1718" y="398" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER 1..7</text>
+<rect x="1461" y="405" width="268" height="23" fill="#F6F3EC"/>
+<text x="1472" y="421" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">start_minute</text>
+<text x="1718" y="421" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<text x="1472" y="444" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">end_minute</text>
+<text x="1718" y="444" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="1460" y="470" width="270" height="167" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M1460,514 L1460,480 Q1460,470 1470,470 L1720,470 Q1730,470 1730,480 L1730,514 Z" fill="#0B1F3A"/>
+<text x="1472" y="498" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">time_off</text>
+<text x="1718" y="498" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">الإجازات</text>
+<text x="1472" y="532" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="1718" y="532" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="1461" y="539" width="268" height="23" fill="#F6F3EC"/>
+<text x="1472" y="555" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">staff_id</text>
+<text x="1718" y="555" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="1472" y="578" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">starts_at</text>
+<text x="1718" y="578" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="1461" y="585" width="268" height="23" fill="#F6F3EC"/>
+<text x="1472" y="601" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">ends_at</text>
+<text x="1718" y="601" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<text x="1472" y="624" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">reason</text>
+<text x="1718" y="624" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="560" y="760" width="270" height="213" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M560,804 L560,770 Q560,760 570,760 L820,760 Q830,760 830,770 L830,804 Z" fill="#0B1F3A"/>
+<text x="572" y="788" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">reviews</text>
+<text x="818" y="788" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">التقييمات</text>
+<text x="572" y="822" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">id</text>
+<text x="818" y="822" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK TEXT</text>
+<rect x="561" y="829" width="268" height="23" fill="#F6F3EC"/>
+<text x="572" y="845" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">booking_id</text>
+<text x="818" y="845" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK,UQ TEXT</text>
+<text x="572" y="868" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">customer_id</text>
+<text x="818" y="868" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<rect x="561" y="875" width="268" height="23" fill="#F6F3EC"/>
+<text x="572" y="891" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">staff_id</text>
+<text x="818" y="891" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="572" y="914" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">rating</text>
+<text x="818" y="914" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER 1..5</text>
+<rect x="561" y="921" width="268" height="23" fill="#F6F3EC"/>
+<text x="572" y="937" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">comment</text>
+<text x="818" y="937" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="572" y="960" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">created_at</text>
+<text x="818" y="960" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="870" y="760" width="270" height="236" rx="10" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2"/>
+<path d="M870,804 L870,770 Q870,760 880,760 L1130,760 Q1140,760 1140,770 L1140,804 Z" fill="#0B1F3A"/>
+<text x="882" y="788" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Consolas, monospace">visit_notes</text>
+<text x="1128" y="788" font-size="14" fill="#F3E7C6" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">السجل الطبي</text>
+<text x="882" y="822" font-size="13.5" font-weight="800" fill="#C9A24D" font-family="Consolas, monospace">booking_id</text>
+<text x="1128" y="822" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">PK,FK TEXT</text>
+<rect x="871" y="829" width="268" height="23" fill="#F6F3EC"/>
+<text x="882" y="845" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">staff_id</text>
+<text x="1128" y="845" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<text x="882" y="868" font-size="13.5" font-weight="700" fill="#163A63" font-family="Consolas, monospace">customer_id</text>
+<text x="1128" y="868" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">FK TEXT</text>
+<rect x="871" y="875" width="268" height="23" fill="#F6F3EC"/>
+<text x="882" y="891" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">diagnosis</text>
+<text x="1128" y="891" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="882" y="914" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">prescription</text>
+<text x="1128" y="914" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<rect x="871" y="921" width="268" height="23" fill="#F6F3EC"/>
+<text x="882" y="937" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">advice</text>
+<text x="1128" y="937" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">TEXT</text>
+<text x="882" y="960" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">follow_up_days</text>
+<text x="1128" y="960" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="871" y="967" width="268" height="23" fill="#F6F3EC"/>
+<text x="882" y="983" font-size="13.5" font-weight="500" fill="#14202F" font-family="Consolas, monospace">updated_at</text>
+<text x="1128" y="983" font-size="11.5" fill="#5E6673" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="1460" y="700" width="270" height="140" rx="10" fill="#FBFAF6" stroke="#E7E1D3"/>
+<text x="1715" y="732" font-size="14" fill="#C9A24D" text-anchor="end" font-weight="700" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">PK — مفتاح أساسي</text>
+<text x="1715" y="760" font-size="14" fill="#163A63" text-anchor="end" font-weight="700" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">FK — مفتاح أجنبي</text>
+<text x="1715" y="788" font-size="14" fill="#14202F" text-anchor="end" font-weight="700" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">UQ — قيمة فريدة</text>
+<text x="1715" y="816" font-size="14" fill="#C9A24D" text-anchor="end" font-weight="700" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">1 / N / 0..1 — تعدد العلاقة</text>
+<text x="1730" y="1104" font-size="13" fill="#5E6673" text-anchor="end" font-family="Tajawal, 'Segoe UI', Tahoma, sans-serif">Med Guide — مخطط الكيانات والعلاقات (ERD) — قاعدة بيانات السيرفر</text>
+</svg>
