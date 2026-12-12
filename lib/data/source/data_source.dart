@@ -61,6 +61,14 @@ abstract class DataSource {
   Future<FamilyMember> addFamilyMember(String fullName, String relation, int? birthYear);
   Future<void> removeFamilyMember(String id);
 
+  // المحادثة الآمنة
+  Future<List<Conversation>> listConversations();
+  Future<Conversation> openConversation(String staffId);
+  Future<List<ChatMessage>> listMessages(String conversationId, {DateTime? after});
+  Future<ChatMessage> sendMessage(String conversationId, String body);
+  Future<void> markConversationRead(String conversationId);
+  Future<Conversation> setConversationOpen(String conversationId, bool open);
+
   // التقييمات
   Future<Review> submitReview(String bookingId, int rating, {String? comment});
   Future<List<Review>> listStaffReviews(String staffId);

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../features/chat/chat_views.dart';
 import '../features/admin/admin_bookings_controller.dart';
 import '../features/admin/admin_catalog_controller.dart';
 import '../features/admin/admin_dashboard_controller.dart';
@@ -61,6 +62,7 @@ abstract class Routes {
     Get.delete<StaffDetailController>(force: true);
     Get.delete<SymptomsController>(force: true);
     Get.delete<NotificationsController>(force: true);
+    Get.delete<ChatListController>(force: true);
   }
 }
 
@@ -75,5 +77,6 @@ class HomeBinding extends Bindings {
     Get.lazyPut(() => AdminCatalogController(Get.find(), Get.find()), fenix: true);
     Get.lazyPut(() => SymptomsController(Get.find(), Get.find(), Get.find(), Get.find()), fenix: true);
     Get.lazyPut(() => NotificationsController(Get.find()), fenix: true);
+    Get.lazyPut(() => ChatListController(Get.find()), fenix: true);
   }
 }

@@ -368,3 +368,63 @@ FamilyMember familyFromJson(Map<String, Object?> j) => FamilyMember(
   relation: j['relation'] as String,
   birthYear: (j['birth_year'] as num?)?.toInt(),
 );
+
+
+// ───────────── المحادثة الآمنة ─────────────
+
+class Conversation {
+  const Conversation({
+    required this.id,
+    required this.staffId,
+    required this.customerId,
+    required this.title,
+    required this.subtitle,
+    required this.isOpen,
+    required this.lastAt,
+    required this.unread,
+    this.lastMessage,
+    this.lastFromMe = false,
+  });
+  final String id;
+  final String staffId;
+  final String customerId;
+
+  /// اسم الطرف الآخر (الطبيب للمريض، والمريض للطبيب).
+  final String title;
+  final String subtitle;
+  final bool isOpen;
+  final String? lastMessage;
+  final DateTime lastAt;
+  final bool lastFromMe;
+  final int unread;
+}
+
+Conversation conversationFromJson(Map<String, Object?> j) => Conversation(
+  id: j['id'] as String,
+  staffId: j['staff_id'] as String,
+  customerId: j['customer_id'] as String,
+  title: (j['title'] as String?) ?? '—',
+  subtitle: (j['subtitle'] as String?) ?? '',
+  isOpen: (j['is_open'] as bool?) ?? true,
+  lastMessage: j['last_message'] as String?,
+  lastAt: DateTime.parse(j['last_at'] as String).toUtc(),
+  lastFromMe: (j['last_from_me'] as bool?) ?? false,
+  unread: (j['unread'] as num?)?.toInt() ?? 0,
+);
+
+class ChatMessage {
+  const ChatMessage({required this.id, required this.body, required this.createdAt, required this.fromMe, this.read = false});
+  final String id;
+  final String body;
+  final DateTime createdAt;
+  final bool fromMe;
+  final bool read;
+}
+
+ChatMessage chatMessageFromJson(Map<String, Object?> j) => ChatMessage(
+  id: j['id'] as String,
+  body: j['body'] as String,
+  createdAt: DateTime.parse(j['created_at'] as String).toUtc(),
+  fromMe: (j['from_me'] as bool?) ?? false,
+  read: (j['read'] as bool?) ?? false,
+);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../chat/chat_views.dart';
 import '../../data/models/models.dart';
 import '../../data/models/views.dart';
 import '../../shared/premium.dart';
@@ -154,6 +155,17 @@ class MyBookingsView extends GetView<MyBookingsController> {
           onPressed: () => showBookingTicket(v),
           icon: const Icon(Icons.qr_code_2_rounded, size: 18),
           label: const Text('تذكرة الدخول'),
+        ),
+      );
+    }
+    if (b.status == BookingStatus.confirmed || b.status == BookingStatus.completed) {
+      actions.insert(
+        0,
+        FilledButton.tonalIcon(
+          style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
+          onPressed: () => openChatWithDoctor(b.staffId),
+          icon: const Icon(Icons.forum_rounded, size: 18),
+          label: const Text('مراسلة الطبيب'),
         ),
       );
     }

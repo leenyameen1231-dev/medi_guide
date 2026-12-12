@@ -10,6 +10,7 @@ import '../admin/admin_dashboard_view.dart';
 import '../auth/session_controller.dart';
 import '../auth/splash_view.dart';
 import '../catalog/catalog_view.dart';
+import '../chat/chat_views.dart';
 import '../my_bookings/my_bookings_view.dart';
 import '../notifications/notifications_view.dart';
 import '../profile/profile_view.dart';
@@ -17,7 +18,8 @@ import '../staff/staff_bookings_view.dart';
 import '../symptoms/symptoms_view.dart';
 
 class _Tab {
-  const _Tab(this.label, this.icon, this.selectedIcon, this.title, this.body);
+  const _Tab(this.label, this.icon, this.selectedIcon, this.title, this.body, {this.chat = false});
+  final bool chat;
   final String label;
   final IconData icon;
   final IconData selectedIcon;
@@ -73,10 +75,26 @@ class _HomeShellState extends State<HomeShell> {
         SymptomsView(),
       ),
       _Tab('مواعيدي', Icons.event_note_outlined, Icons.event_note_rounded, 'مواعيدي', MyBookingsView()),
+      _Tab(
+        'الرسائل',
+        Icons.forum_outlined,
+        Icons.forum_rounded,
+        'الرسائل',
+        ConversationsView(),
+        chat: true,
+      ),
       _Tab('حسابي', Icons.person_outline_rounded, Icons.person_rounded, 'حسابي', ProfileView()),
     ],
     Role.staff => const [
       _Tab('جدولي', Icons.calendar_today_outlined, Icons.calendar_today_rounded, 'جدول مواعيدي', StaffBookingsView()),
+      _Tab(
+        'الرسائل',
+        Icons.forum_outlined,
+        Icons.forum_rounded,
+        'الرسائل',
+        ConversationsView(),
+        chat: true,
+      ),
       _Tab('المركز', Icons.local_hospital_outlined, Icons.local_hospital_rounded, 'خدمات المركز', CatalogView()),
       _Tab('حسابي', Icons.person_outline_rounded, Icons.person_rounded, 'حسابي', ProfileView()),
     ],
@@ -142,8 +160,8 @@ class _HomeShellState extends State<HomeShell> {
                     destinations: [
                       for (final t in tabs)
                         NavigationRailDestination(
-                          icon: Icon(t.icon),
-                          selectedIcon: Icon(t.selectedIcon),
+                          icon: _TabIcon(t.icon, chat: t.chat),
+                          selectedIcon: _TabIcon(t.selectedIcon, chat: t.chat),
                           label: Text(t.label),
                         ),
                     ],
@@ -164,9 +182,36 @@ class _HomeShellState extends State<HomeShell> {
                 onDestinationSelected: HomeShell.goTo,
                 destinations: [
                   for (final t in tabs)
-                    NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selectedIcon), label: t.label),
+                    NavigationDestination(
+                      icon: _TabIcon(t.icon, chat: t.chat),
+                      selectedIcon: _TabIcon(t.selectedIcon, chat: t.chat),
+                      label: t.label,
+                    ),
                 ],
               ),
+      );
+    });
+  }
+}
+
+/// أيقونة تبويب مع عدد الرسائل غير المقروءة.
+class _TabIcon extends StatelessWidget {
+  const _TabIcon(this.icon, {this.chat = false});
+  final IconData icon;
+  final bool chat;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!chat || !Get.isRegistered<ChatListController>()) return Icon(icon);
+    final c = Get.find<ChatListController>();
+    return Obx(() {
+      final n = c.unread;
+      return Badge(
+        isLabelVisible: n > 0,
+        backgroundColor: AppColors.gold,
+        textColor: AppColors.navyDeep,
+        label: Text('$n'),
+        child: Icon(icon),
       );
     });
   }

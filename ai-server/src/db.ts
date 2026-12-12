@@ -129,6 +129,23 @@ CREATE TABLE IF NOT EXISTS dependents (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS dependents_owner ON dependents(owner_id);
+CREATE TABLE IF NOT EXISTS conversations (
+  id TEXT PRIMARY KEY,
+  customer_id TEXT NOT NULL REFERENCES profiles(id),
+  staff_id TEXT NOT NULL REFERENCES staff(id),
+  is_open INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL,
+  UNIQUE (customer_id, staff_id)
+);
+CREATE TABLE IF NOT EXISTS messages (
+  id TEXT PRIMARY KEY,
+  conversation_id TEXT NOT NULL REFERENCES conversations(id),
+  sender_id TEXT NOT NULL REFERENCES profiles(id),
+  body TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  read_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS messages_conversation ON messages(conversation_id, created_at);
 `;
 
 export async function openDb(url: string, authToken?: string): Promise<Db> {

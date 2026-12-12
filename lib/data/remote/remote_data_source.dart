@@ -289,6 +289,39 @@ class RemoteDataSource implements DataSource {
   @override
   Future<void> removeFamilyMember(String id) async => _call('DELETE', '/api/family/${Uri.encodeComponent(id)}');
 
+  // ─────────────── المحادثة الآمنة ───────────────
+
+  @override
+  Future<List<Conversation>> listConversations() async =>
+      _list(await _call('GET', '/api/conversations')).map(conversationFromJson).toList();
+
+  @override
+  Future<Conversation> openConversation(String staffId) async =>
+      conversationFromJson(_map(await _call('POST', '/api/conversations', body: {'staffId': staffId})));
+
+  @override
+  Future<List<ChatMessage>> listMessages(String conversationId, {DateTime? after}) async => _list(
+    await _call(
+      'GET',
+      '/api/conversations/${Uri.encodeComponent(conversationId)}/messages',
+      query: after == null ? null : {'after': after.toUtc().toIso8601String()},
+    ),
+  ).map(chatMessageFromJson).toList();
+
+  @override
+  Future<ChatMessage> sendMessage(String conversationId, String body) async => chatMessageFromJson(
+    _map(await _call('POST', '/api/conversations/${Uri.encodeComponent(conversationId)}/messages', body: {'body': body})),
+  );
+
+  @override
+  Future<void> markConversationRead(String conversationId) async =>
+      _call('POST', '/api/conversations/${Uri.encodeComponent(conversationId)}/read', body: const {});
+
+  @override
+  Future<Conversation> setConversationOpen(String conversationId, bool open) async => conversationFromJson(
+    _map(await _call('POST', '/api/conversations/${Uri.encodeComponent(conversationId)}/open', body: {'open': open})),
+  );
+
   // ─────────────── التقييمات ───────────────
 
   @override

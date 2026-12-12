@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../chat/chat_views.dart';
 import '../../app/theme.dart';
 import '../../core/center_time.dart';
 import '../../core/format.dart';
@@ -50,11 +51,29 @@ class _DoctorProfileViewState extends State<DoctorProfileView> {
           ? SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: GoldButton(
-                  icon: Icons.calendar_month_rounded,
-                  label: 'احجز موعداً مع ${widget.staff.name}',
-                  height: 54,
-                  onTap: () => showDoctorSheet(widget.staff),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: GoldButton(
+                        icon: Icons.calendar_month_rounded,
+                        label: 'احجز موعداً مع ${widget.staff.name}',
+                        height: 54,
+                        onTap: () => showDoctorSheet(widget.staff),
+                      ),
+                    ),
+                    if (Get.find<SessionController>().role == Role.customer) ...[
+                      const SizedBox(width: 10),
+                      SizedBox(
+                        width: 54,
+                        height: 54,
+                        child: IconButton.filledTonal(
+                          tooltip: 'مراسلة الطبيب',
+                          onPressed: () => openChatWithDoctor(widget.staff.id),
+                          icon: const Icon(Icons.forum_rounded),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             )

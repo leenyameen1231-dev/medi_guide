@@ -122,6 +122,12 @@ class BookingRepository {
   Future<List<AppNotification>> notifications() => guard(_ds.listNotifications);
   Future<void> markNotificationsRead() => guard(_ds.markNotificationsRead);
   Future<List<FamilyMember>> family() => guard(_ds.listFamily);
+  Future<List<Conversation>> conversations() => guard(_ds.listConversations);
+  Future<Conversation> openConversation(String staffId) => guard(() => _ds.openConversation(staffId));
+  Future<List<ChatMessage>> messages(String id, {DateTime? after}) => guard(() => _ds.listMessages(id, after: after));
+  Future<ChatMessage> sendMessage(String id, String body) => guard(() => _ds.sendMessage(id, body));
+  Future<void> markConversationRead(String id) => guard(() => _ds.markConversationRead(id));
+  Future<Conversation> setConversationOpen(String id, bool open) => guard(() => _ds.setConversationOpen(id, open));
   Future<FamilyMember> addFamilyMember(String name, String relation, int? birthYear) =>
       guard(() => _ds.addFamilyMember(name, relation, birthYear));
   Future<void> removeFamilyMember(String id) => guard(() => _ds.removeFamilyMember(id));

@@ -585,6 +585,24 @@ class LocalFakeDataSource implements DataSource {
   @override
   Future<void> removeFamilyMember(String id) async {}
 
+  @override
+  Future<List<Conversation>> listConversations() async => const [];
+
+  @override
+  Future<Conversation> openConversation(String staffId) async => throw _needsServer();
+
+  @override
+  Future<List<ChatMessage>> listMessages(String conversationId, {DateTime? after}) async => const [];
+
+  @override
+  Future<ChatMessage> sendMessage(String conversationId, String body) async => throw _needsServer();
+
+  @override
+  Future<void> markConversationRead(String conversationId) async {}
+
+  @override
+  Future<Conversation> setConversationOpen(String conversationId, bool open) async => throw _needsServer();
+
   // ───────────────────────── التقييمات ─────────────────────────
 
   Review _reviewView(DemoDb db, ReviewRecord r) => Review(

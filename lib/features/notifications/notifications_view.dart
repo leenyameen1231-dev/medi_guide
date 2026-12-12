@@ -10,6 +10,7 @@ import '../../shared/async_state.dart';
 import '../../shared/widgets.dart';
 import '../auth/session_controller.dart';
 import '../catalog/catalog_view.dart';
+import '../chat/chat_views.dart';
 import '../home/home_shell.dart';
 import 'notifications_controller.dart';
 
@@ -70,6 +71,11 @@ class _NotificationsViewState extends State<NotificationsView> {
       final startsAt = DateTime.tryParse('${n.data['starts_at']}');
       Get.back();
       startBooking(staffId: staffId, serviceId: n.data['service_id'] as String?, startsAt: startsAt?.toUtc());
+    } else if (n.kind == 'message') {
+      Get.back();
+      final customer = Get.find<SessionController>().role == Role.customer;
+      HomeShell.goTo(customer ? HomeShell.myBookingsTab + 1 : 1);
+      if (Get.isRegistered<ChatListController>()) Get.find<ChatListController>().load();
     } else if (n.kind == 'visit_note' || n.kind == 'cancelled') {
       Get.back();
       HomeShell.goTo(HomeShell.myBookingsTab);

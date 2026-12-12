@@ -221,3 +221,45 @@ test("ملف الطبيب: نبذة وخبرة ودوام، والمدير وا�
   const sara = await login("0944111222", "123456");
   await rejects(() => app.updateMyDoctorProfile(sara, { bio: "x" }), code("forbidden"));
 });
+
+test("المحادثة: بعد الحجز فقط، بين الطرفين فقط، والطبيب يغلقها، والمدير لا يرى", async () => {
+  const { app, login } = await setup();
+  const sara = await login("0944111222", "123456");
+  const moh = await login("0933555777", "123456");
+  const ahmad = await login("0911000001", "doctor123");
+  const layla = await login("0911000002", "doctor123");
+  const admin = await login("0911000000", "admin123");
+
+  await rejects(() => app.openConversation(sara, "st-a"), code("forbidden")); // لا حجز بعد
+  await app.createBooking(sara, "sv-general", "st-a", at("09:00"));
+  const conv = await app.openConversation(sara, "st-a");
+  assert.equal(conv.title, "د. أحمد الحسن");
+  assert.equal((await app.openConversation(sara, "st-a")).id, conv.id); // نفس المحادثة
+
+  await app.sendMessage(sara, conv.id, "  مرحباً دكتور، عندي سؤال عن الدواء  ");
+  const docList = await app.listConversations(ahmad);
+  assert.equal(docList[0].title, "سارة الخطيب");
+  assert.equal(docList[0].unread, 1);
+  assert.equal((await app.listNotifications(ahmad))[0].kind, "message");
+
+  const msgs = await app.listMessages(ahmad, conv.id);
+  assert.equal(msgs[0].body, "مرحباً دكتور، عندي سؤال عن الدواء");
+  assert.equal(msgs[0].from_me, false);
+  await app.markConversationRead(ahmad, conv.id);
+  assert.equal((await app.listConversations(ahmad))[0].unread, 0);
+  await app.sendMessage(ahmad, conv.id, "تفضلي");
+
+  // غير الأطراف لا يصلون
+  await rejects(() => app.listMessages(moh, conv.id), code("forbidden"));
+  await rejects(() => app.listMessages(layla, conv.id), code("forbidden"));
+  await rejects(() => app.listMessages(admin, conv.id), code("forbidden"));
+  await rejects(() => app.sendMessage(sara, conv.id, "   "), code("validation"));
+
+  // الطبيب يغلق: المريض لا يرسل
+  await rejects(() => app.setConversationOpen(sara, conv.id, false), code("forbidden"));
+  await app.setConversationOpen(ahmad, conv.id, false);
+  await rejects(() => app.sendMessage(sara, conv.id, "؟"), code("invalidState"));
+  await app.setConversationOpen(ahmad, conv.id, true);
+  await app.sendMessage(sara, conv.id, "شكراً");
+  assert.equal((await app.listMessages(sara, conv.id)).length, 3);
+});

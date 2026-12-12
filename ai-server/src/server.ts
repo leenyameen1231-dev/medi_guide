@@ -119,6 +119,12 @@ route("DELETE", "/api/waitlist/:id", (c) => app.leaveWaitlist(c.s, c.p[0]));
 route("GET", "/api/family", (c) => app.listFamily(c.s));
 route("POST", "/api/family", (c) => app.addFamilyMember(c.s, c.body));
 route("DELETE", "/api/family/:id", (c) => app.removeFamilyMember(c.s, c.p[0]));
+route("GET", "/api/conversations", (c) => app.listConversations(c.s));
+route("POST", "/api/conversations", (c) => app.openConversation(c.s, c.body.staffId));
+route("GET", "/api/conversations/:id/messages", (c) => app.listMessages(c.s, c.p[0], c.q.get("after") ?? undefined));
+route("POST", "/api/conversations/:id/messages", (c) => app.sendMessage(c.s, c.p[0], c.body.body));
+route("POST", "/api/conversations/:id/read", (c) => app.markConversationRead(c.s, c.p[0]));
+route("POST", "/api/conversations/:id/open", (c) => app.setConversationOpen(c.s, c.p[0], !!c.body.open));
 
 // الإدارة
 route("GET", "/api/admin/stats", (c) => app.stats(c.s));

@@ -112,4 +112,39 @@ void main() {
     await moh.markNotificationsRead();
     await sara.removeFamilyMember(kid.id);
   }, skip: skip);
+
+  test('المحادثة الآمنة عبر الشبكة: مريض ↔ طبيب، والمدير ممنوع', () async {
+    final sara = device();
+    await sara.login('0944111222', '123456');
+    final days = await sara.getStaffAvailability('st-a');
+    final slot = days.expand((d) => d.slots).firstWhere((s) => s.startsAt.isAfter(DateTime.now().toUtc().add(const Duration(hours: 3))));
+    final b = await sara.createBooking(serviceId: 'sv-general', staffId: 'st-a', startsAt: slot.startsAt);
+
+    final c = await sara.openConversation('st-a');
+    final m = await sara.sendMessage(c.id, 'مرحباً دكتور، عندي سؤال');
+    expect(m.fromMe, isTrue);
+
+    final doctor = device();
+    await doctor.login('0911000001', 'doctor123');
+    final list = await doctor.listConversations();
+    final dc = list.firstWhere((x) => x.id == c.id);
+    expect(dc.unread, greaterThan(0));
+    final msgs = await doctor.listMessages(c.id);
+    expect(msgs.last.body, 'مرحباً دكتور، عندي سؤال');
+    expect(msgs.last.fromMe, isFalse);
+    await doctor.markConversationRead(c.id);
+    await doctor.sendMessage(c.id, 'أهلاً، تفضلي');
+    final newer = await sara.listMessages(c.id, after: m.createdAt);
+    expect(newer.map((x) => x.body), contains('أهلاً، تفضلي'));
+
+    final admin = device();
+    await admin.login('0911000000', 'admin123');
+    await expectLater(() => admin.listMessages(c.id), throwsA(isA<DataException>()));
+
+    final closed = await doctor.setConversationOpen(c.id, false);
+    expect(closed.isOpen, isFalse);
+    await expectLater(() => sara.sendMessage(c.id, 'رسالة'), throwsA(isA<DataException>()));
+    await doctor.setConversationOpen(c.id, true);
+    await sara.cancelBooking(b.id);
+  }, skip: skip);
 }

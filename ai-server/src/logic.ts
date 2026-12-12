@@ -45,6 +45,8 @@ type BookingRow = {
 };
 type ReviewRow = { id: string; booking_id: string; customer_id: string; staff_id: string; rating: number; comment: string | null; created_at: number };
 
+type ConversationRow = { id: string; customer_id: string; staff_id: string; is_open: number; created_at: number };
+
 export type Session = { profile: ProfileRow; staffId: string | null };
 
 const overlaps = (s1: number, e1: number, s2: number, e2: number) => s1 < e2 && s2 < e1;
@@ -755,6 +757,151 @@ export class Mawidi {
     const me = this.require(s, ["customer"]);
     await this.run("DELETE FROM dependents WHERE id = ? AND owner_id = ?", did, me.profile.id);
     return { ok: true };
+  }
+
+
+  // ─────────────── المحادثة الآمنة (مريض ↔ طبيب) ───────────────
+
+  /** يحق للمريض مراسلة طبيب حجز عنده موعداً مؤكداً أو مكتملاً فقط. */
+  private async canChat(customerId: string, staffId: string) {
+    return !!(await this.one(
+      "SELECT 1 AS x FROM bookings WHERE customer_id = ? AND staff_id = ? AND status IN ('confirmed','completed') LIMIT 1",
+      customerId, staffId,
+    ));
+  }
+
+  private async conversationRow(cid: string) {
+    return this.one<ConversationRow>("SELECT * FROM conversations WHERE id = ?", cid);
+  }
+
+  /** طرف المحادثة: المريض صاحبها أو الطبيب المعني. لا أحد غيرهما — ولا المدير. */
+  private async requireParty(s: Session | null, cid: string) {
+    const me = this.require(s, ["customer", "staff"]);
+    const c = await this.conversationRow(cid);
+    if (!c) throw new ApiError("notFound");
+    const isCustomer = me.profile.role === "customer" && c.customer_id === me.profile.id;
+    const isDoctor = me.profile.role === "staff" && c.staff_id === me.staffId;
+    if (!isCustomer && !isDoctor) throw new ApiError("forbidden");
+    return { me, c, isCustomer };
+  }
+
+  private async conversationJson(c: ConversationRow, viewerId: string, isCustomer: boolean) {
+    const st = await this.staffRow(c.staff_id);
+    const doctorName = st ? ((await this.profile(st.user_id))?.full_name ?? "—") : "—";
+    const patientName = (await this.profile(c.customer_id))?.full_name ?? "—";
+    const last = await this.one<{ body: string; created_at: number; sender_id: string }>(
+      "SELECT body, created_at, sender_id FROM messages WHERE conversation_id = ? ORDER BY created_at DESC LIMIT 1",
+      c.id,
+    );
+    const unread = (await this.one<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM messages WHERE conversation_id = ? AND sender_id != ? AND read_at IS NULL",
+      c.id, viewerId,
+    ))!.n;
+    return {
+      id: c.id,
+      staff_id: c.staff_id,
+      customer_id: c.customer_id,
+      title: isCustomer ? doctorName : patientName,
+      subtitle: isCustomer ? (st?.title ?? "") : "مريض",
+      is_open: !!c.is_open,
+      last_message: last?.body ?? null,
+      last_at: iso(last?.created_at ?? c.created_at),
+      last_from_me: last ? last.sender_id === viewerId : false,
+      unread: Number(unread),
+    };
+  }
+
+  async listConversations(s: Session | null) {
+    const me = this.require(s, ["customer", "staff"]);
+    const isCustomer = me.profile.role === "customer";
+    const rows = await this.all<ConversationRow>(
+      `SELECT c.* FROM conversations c
+       WHERE ${isCustomer ? "c.customer_id = ?" : "c.staff_id = ?"}
+       ORDER BY COALESCE((SELECT MAX(created_at) FROM messages m WHERE m.conversation_id = c.id), c.created_at) DESC`,
+      isCustomer ? me.profile.id : (me.staffId ?? ""),
+    );
+    return Promise.all(rows.map((c) => this.conversationJson(c, me.profile.id, isCustomer)));
+  }
+
+  /** المريض يفتح (أو يستعيد) محادثته مع طبيب. */
+  async openConversation(s: Session | null, staffId: string) {
+    const me = this.require(s, ["customer"]);
+    return this.inTx(async (m) => {
+      const st = await m.staffRow(staffId);
+      if (!st) throw new ApiError("notFound");
+      const existing = await m.one<ConversationRow>(
+        "SELECT * FROM conversations WHERE customer_id = ? AND staff_id = ?",
+        me.profile.id, staffId,
+      );
+      if (existing) return m.conversationJson(existing, me.profile.id, true);
+      if (!(await m.canChat(me.profile.id, staffId))) {
+        throw new ApiError("forbidden", "يمكنك مراسلة الطبيب بعد أن تحجز موعداً عنده.");
+      }
+      const cid = id("cv");
+      await m.run(
+        "INSERT INTO conversations (id, customer_id, staff_id, is_open, created_at) VALUES (?, ?, ?, 1, ?)",
+        cid, me.profile.id, staffId, m.now(),
+      );
+      return m.conversationJson((await m.conversationRow(cid))!, me.profile.id, true);
+    });
+  }
+
+  async listMessages(s: Session | null, cid: string, afterIso?: string) {
+    const { me } = await this.requireParty(s, cid);
+    const after = afterIso ? Date.parse(afterIso) : 0;
+    const rows = await this.all<{ id: string; sender_id: string; body: string; created_at: number; read_at: number | null }>(
+      `SELECT * FROM messages WHERE conversation_id = ? AND created_at > ? ORDER BY created_at ASC LIMIT 200`,
+      cid, Number.isNaN(after) ? 0 : after,
+    );
+    return rows.map((r) => ({
+      id: r.id, body: r.body, created_at: iso(r.created_at),
+      from_me: r.sender_id === me.profile.id, read: r.read_at != null,
+    }));
+  }
+
+  async sendMessage(s: Session | null, cid: string, bodyRaw: string) {
+    const body = String(bodyRaw ?? "").trim();
+    if (!body) throw new ApiError("validation", "اكتب رسالة.");
+    if (body.length > 2000) throw new ApiError("validation", "الرسالة طويلة جداً (2000 حرف كحد أقصى).");
+    const { me, c, isCustomer } = await this.requireParty(s, cid);
+    if (!c.is_open) throw new ApiError("invalidState", "أغلق الطبيب هذه المحادثة. يمكنك حجز موعد جديد للتواصل.");
+    return this.inTx(async (m) => {
+      const mid = id("ms");
+      const now = m.now();
+      await m.run(
+        "INSERT INTO messages (id, conversation_id, sender_id, body, created_at) VALUES (?, ?, ?, ?, ?)",
+        mid, cid, me.profile.id, body, now,
+      );
+      // تنبيه الطرف الآخر مرة واحدة لكل دفعة رسائل غير مقروءة (دون إغراق الجرس)
+      const recipient = isCustomer ? (await m.staffRow(c.staff_id))?.user_id : c.customer_id;
+      if (recipient) {
+        const pending = await m.one(
+          "SELECT 1 AS x FROM notifications WHERE profile_id = ? AND kind = 'message' AND read_at IS NULL AND data_json LIKE ?",
+          recipient, `%"${cid}"%`,
+        );
+        if (!pending) {
+          await m.notify(recipient, "message", `رسالة جديدة من ${me.profile.full_name}`, body.slice(0, 120), { conversation_id: cid });
+        }
+      }
+      return { id: mid, body, created_at: iso(now), from_me: true, read: false };
+    });
+  }
+
+  async markConversationRead(s: Session | null, cid: string) {
+    const { me } = await this.requireParty(s, cid);
+    await this.run(
+      "UPDATE messages SET read_at = ? WHERE conversation_id = ? AND sender_id != ? AND read_at IS NULL",
+      this.now(), cid, me.profile.id,
+    );
+    return { ok: true };
+  }
+
+  /** الطبيب وحده يغلق المحادثة أو يعيد فتحها. */
+  async setConversationOpen(s: Session | null, cid: string, open: boolean) {
+    const { me, c, isCustomer } = await this.requireParty(s, cid);
+    if (isCustomer) throw new ApiError("forbidden", "الطبيب وحده يغلق المحادثة أو يفتحها.");
+    await this.run("UPDATE conversations SET is_open = ? WHERE id = ?", open ? 1 : 0, cid);
+    return this.conversationJson({ ...c, is_open: open ? 1 : 0 }, me.profile.id, false);
   }
 
   // ─────────────── الإدارة ───────────────
